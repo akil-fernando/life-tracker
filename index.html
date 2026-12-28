@@ -20,12 +20,11 @@ h1{font-size:18px;margin:0}h2{font-size:17px;margin:28px 0 8px}
 #status{font-size:14px;color:var(--mute);text-align:right}
 #problem:empty{display:none}#problem{margin:4px 0;font-size:14px;color:var(--c0)}
 @media(prefers-color-scheme:dark){#problem{color:#f0958e}}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}nav button{padding:8px 2px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}nav button{padding:8px 0;font-size:15px}
 @media(max-width:600px){body{padding-bottom:calc(130px + env(safe-area-inset-bottom))}nav{position:fixed;z-index:2;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}#toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}}
 .on{border-color:var(--fg);font-weight:600;box-shadow:inset 0 0 0 1px var(--fg)}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pills button{padding:6px 12px}.set button{flex:1}
 .text{width:100%}.btn{display:inline-flex;align-items:center;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:44px}
-.marks{display:grid;grid-template-columns:repeat(5,auto)}.pills.marks button{padding:6px 2px;font-size:14px}
 .block{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:8px}
 .head{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;text-align:left;padding:10px 12px;font-weight:600;min-height:52px}
 .body{padding:0 12px 12px}
@@ -51,108 +50,127 @@ li.drag{opacity:.55;background:var(--line);border-radius:8px}
 .date{position:relative;flex:1;text-align:center;font-weight:600;min-height:44px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}.date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .date:focus-within{outline:2px solid var(--c2);border-radius:8px}.date small{font-weight:400;color:var(--mute);font-size:14px}
 .link{background:none;border:0;padding:8px 0;color:var(--mute);text-decoration:underline;font-size:14px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.week button{padding:4px 0;line-height:1.25;font-size:14px}.week b{display:block;font-size:16px}.week button:last-child{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--fg)}
 .meter{display:grid;grid-template-columns:minmax(0,1fr) 90px 92px;gap:10px;align-items:center;min-height:30px}.meter i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.meter i::before{content:'';display:block;height:100%;width:var(--w);background:var(--c2)}.meter span:last-child{text-align:right}
 .grid{display:grid;grid-template-columns:72px repeat(30,1fr);gap:2px;font-size:14px;align-items:center}.grid i{height:22px;border-radius:2px;background:var(--line)}
 .grid i.v2{background:var(--c2)}.grid i.v1{background:var(--c1)}.grid i.v0{background:var(--c0)}.grid i.vOpen{background:repeating-linear-gradient(45deg,var(--card) 0 3px,var(--mute) 3px 4px)}
 table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}td:first-child{text-align:left}
 #toast{position:fixed;z-index:3;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);border-radius:10px;padding:4px 6px 4px 16px;white-space:nowrap}
 #toast[hidden]{display:none}#toast button{background:none;border:0;font-weight:700;text-decoration:underline}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.week button{padding:4px 0;line-height:1.25;font-size:14px}.week b{display:block;font-size:16px}.week button:last-child{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--fg)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.seg button{padding:0 2px;font-size:14px;border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg .on{background:var(--fg);color:var(--bg);box-shadow:none}
+.lights{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-bottom:4px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.duo{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}.duo .seg{width:158px;flex:none}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.foot{margin-bottom:-10px}.foot .link{margin-left:auto;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.tile b{display:block;font-size:26px;line-height:1.2}.tile span{font-size:14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.wk{display:grid;grid-template-columns:minmax(76px,auto) repeat(7,1fr);gap:3px;align-items:center;font-size:14px}.wk>*{text-align:center;overflow-wrap:anywhere}.wk .n{text-align:left;padding-right:4px}.wk i{height:30px;border-radius:5px;background:var(--line);font-style:normal;font-weight:700;display:grid;place-items:center}
+.wk i.v2{background:var(--c2)}.wk i.v1{background:var(--c1)}.wk i.v0{background:var(--c0)}.wk i.vOpen{background:repeating-linear-gradient(45deg,var(--card) 0 4px,var(--line) 4px 8px)}.wk .t{color:var(--mute);font-size:12px;min-height:26px;display:grid;place-items:center}
+.gap{height:6px;grid-column:1/-1}
+.cmp{display:grid;grid-template-columns:78px 1fr 98px;gap:10px;align-items:center;min-height:32px}.cmp i{position:relative;height:10px;border-radius:5px;background:var(--line)}.cmp i::before{content:'';position:absolute;inset:0 auto 0 0;border-radius:5px;width:var(--w);background:var(--c2)}.cmp i::after{content:'';position:absolute;top:-3px;bottom:-3px;left:var(--p);width:3px;background:var(--fg)}.cmp i.nop::after{display:none}.cmp>span:last-child{text-align:right;font-size:14px;white-space:nowrap}
+.meter.sub{padding-left:14px;color:var(--mute);font-size:14px;min-height:26px}.meter.sub i{height:5px}
+.done-list{margin:0;padding:0}.done-list li{padding:8px 0;border-bottom:1px solid var(--line)}.done-list li:last-child{border:0}
+select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 8px;max-width:100%}
+td small{color:var(--mute)}
 </style></head><body>
 <div class="bar"><h1>Life Tracker</h1><button id="status" class="plain" aria-label="Sync settings"></button></div>
 <p id="problem" role="status"></p>
-<nav><button data-view="Today">Today</button><button data-view="Habits">Habits</button><button data-view="Weekly">Weekly</button><button data-view="Trends">Trends</button></nav>
+<nav><button data-view="Today">Today</button><button data-view="Plan">Plan</button><button data-view="Habits">Habits</button><button data-view="Weekly">Weekly</button><button data-view="Trends">Trends</button></nav>
 <main id="app"></main>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
-// ---- What the app tracks. Each checklist item is a column in the Routine tab, so renaming one starts a new column.
-// "wd" items appear on weekdays only.
-const BLOCKS={
- wakeup:{name:'Wake-up',until:8,items:['Run','Stretch','Meditate',['Up by 6:30','wd']]},
- morning:{name:'Morning',until:12,items:[['Agenda','wd'],'No media',['Deep work','wd']]},
- lunch:{name:'Lunch',until:13.5,items:['Journal','Meditate','Walk']},
- afternoon:{name:'Afternoon',until:17.5,items:[['Agenda','wd'],['News','wd'],['Trades','wd'],['Process work','wd']]},
- dinner:{name:'Dinner',until:21,items:['Lift','Advancing activity']},
- winddown:{name:'Wind-down',until:29,items:['Journal','Agenda','Shower','Stretch']}};
-const BK=Object.keys(BLOCKS),WEEKEND_SCORED=['wakeup','winddown'];
-const LIGHTS=['by 10:30','by 11:30','later'];
-const ACTIVITIES=['Work event','Social','Date','Family','Active','Culture','Travel','Rest','Errand'];
-const RATINGS=['focus','mood','energy'],COMPUTED=['date','type','wake','sleep','habit','wb'],MAX_HABITS=3;
-const col=(b,item)=>BLOCKS[b].name+': '+item,markCol=b=>BLOCKS[b].name+': Mark';
+// ---- The one place that defines your day. The app sends this list to the sheet, which adds columns to match.
+// To reword a habit: change "name" and keep "id". To add one: give it a new id and since:'YYYY-MM-DD'.
+// To drop one: add until:'YYYY-MM-DD' (its last day) so past days keep their score. Raise n by 1 after any change.
+const LAYOUT={n:4,start:'2026-12-28',blocks:[
+ {k:'wakeup',name:'Wake-up',until:8.5,weekend:true,items:[{id:'wake.run',name:'Run + sun + stretch'},{id:'wake.meditate',name:'Meditation (15 min)'}]},
+ {k:'morning',name:'Morning',until:12,add:'Add deep work to-do',items:[{id:'morning.media',name:'No phone/media'},{id:'morning.deep',name:'Deep work'}]},
+ {k:'lunch',name:'Lunch',until:13.5,items:[{id:'lunch.move',name:'Walk or squats'},{id:'lunch.meditate',name:'Meditate (5 min)'}]},
+ {k:'afternoon',name:'Afternoon',until:17.5,add:'Add afternoon to-do',items:[{id:'afternoon.news',name:'News run (email, IB, sites)',weekdays:true},{id:'afternoon.trades',name:'Check mock + make trades',weekdays:true}]},
+ {k:'dinner',name:'Evening',until:21,add:'Add advancing activity',items:[{id:'evening.lift',name:'Lift + eat before 7pm'},{id:'evening.advance',name:'Advancing activity (read, podcast, build, etc)'}]},
+ {k:'winddown',name:'Night',until:29,weekend:true,items:[{id:'night.journal',name:'Journal + reread old entries'},{id:'night.plan',name:'Planner (for tomorrow)'},{id:'night.stretch',name:'Stretch + breathing exercises'}]}]};
+const PLANS=['Worked late','Work event','Social','Date','Family','Culture','Active','Rest','Errand'];
+const LISTS=['Reading list','Networking','Process backlog'],SOON=['This week','Weekend']; // Plan tab
+const LIGHTS=['10:00 PM','10:30 PM','11:00 PM','11:30 PM','12:00 AM'],LIGHT_TAGS=['10','10:30','11','11:30','12+'];
+const RATINGS=['focus','mood','energy'],MAX_HABITS=3,START=LAYOUT.start;
+const B=Object.fromEntries(LAYOUT.blocks.map(b=>[b.k,b])),BK=LAYOUT.blocks.map(b=>b.k),WORK=BK.filter(b=>B[b].add);
 
 // ---- Helpers
 const $=s=>document.querySelector(s),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),
 day=s=>new Date(s+'T12:00'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 cap=s=>s[0].toUpperCase()+s.slice(1),plus=(date,n)=>{const d=day(date);d.setDate(d.getDate()+n);return iso(d)},
-short=d=>day(d).toLocaleDateString('en-CA',{month:'short',day:'numeric'}),
-load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}};
+short=d=>day(d).toLocaleDateString('en-CA',{month:'short',day:'numeric'}),wday=(d,w='short')=>day(d).toLocaleDateString('en-CA',{weekday:w}),
+count=(n,w)=>n+' '+w+(n==1?'':'s'),load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}};
 const logDay=()=>{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);return iso(d)}; // before 4am counts as the day before
+const last=(n,end=today)=>[...Array(n)].map((_,i)=>plus(end,i-n+1));
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,mean=(days,f)=>avg(days.map(f).filter(v=>v!=null&&!isNaN(v)));
 
-// ---- Data. store mirrors the sheet tabs; edits lists fields not yet sent.
+// ---- Data. store mirrors the sheet; edits lists fields not yet sent.
 const TABS=['log','routine','tasks','habits','days'];
-let conn=load('lt_conn',null),store=load('lt_store',null),edits=load('lt_edits',{});
-if(!store){ // first run after the earlier version: bring its entries across
- store={log:load('lt_data',{})};const old=load('lt_dirty',{});edits.log={};
- for(const date in old){const f=Object.keys(old[date]).filter(k=>k=='type'||!COMPUTED.includes(k));if(f.length)edits.log[date]=Object.fromEntries(f.map(k=>[k,1]))}}
+let conn=load('lt_conn',null),store=load('lt_store',{}),edits=load('lt_edits',{}),rev=load('lt_rev',''),url=load('lt_url','');
 TABS.forEach(t=>{store[t]=store[t]||{};edits[t]=edits[t]||{}});
-for(const o of [store.routine,edits.routine])for(const d in o)if('Wake-up: Up by 630'in o[d]){o[d]['Wake-up: Up by 6:30']=o[d]['Wake-up: Up by 630'];delete o[d]['Wake-up: Up by 630']} // renamed in version 3
-let rev=load('lt_rev',''),url=load('lt_url',''),synced='',range=30,scoring='';
-let today=logDay(),cur=today,view='Today',timer,busy=false,problem='',editing=null,subFor=null,manage=false,folds={},drag=null,summary='';
+if(load('lt_format',0)<4)upgrade();
+let today=logDay(),cur=today,view='Today',timer,busy=false,problem='',synced='',range=30,editing=null,subFor=null,manage=false,folds={},drag=null,summary='',asking='',extra=[];
+function upgrade(){ // entries saved by version 3, including any not sent yet
+ const ids={'Wake-up: Run':'wake.run','Wake-up: Meditate':'wake.meditate','Morning: No media':'morning.media','Morning: Deep work':'morning.deep','Lunch: Walk':'lunch.move','Lunch: Meditate':'lunch.meditate','Afternoon: News':'afternoon.news','Afternoon: Trades':'afternoon.trades','Dinner: Advancing activity':'evening.advance','Wind-down: Journal':'night.journal','Wind-down: Agenda':'night.plan','Wind-down: Stretch':'night.stretch'};
+ const marks={'Wake-up':'wakeup',Morning:'morning',Lunch:'lunch',Afternoon:'afternoon',Dinner:'dinner','Wind-down':'winddown'};
+ const old={routine:store.routine,edits:edits.routine};store.routine={};edits.routine={};
+ for(const d in old.routine)for(const f in old.routine[d]){
+  const v=old.routine[d][f],k=/: Mark$/.test(f)?(v=='Open'?'mark.'+marks[f.slice(0,-6)]:''):d>=START&&v=='1'?ids[f]:'';if(!k)continue;
+  (store.routine[d]=store.routine[d]||{})[k]=v;if(old.edits[d]?.[f])(edits.routine[d]=edits.routine[d]||{})[k]=1}
+ for(const d in store.log){const r=store.log[d],e=edits.log[d];
+  RATINGS.forEach(k=>{if(r[k])r[k]=String(r[k]<3?1:r[k]>3?3:2)});
+  r.lights={'by 10:30':LIGHTS[1],'by 11:30':LIGHTS[3],later:LIGHTS[4]}[r.lights]||'';
+  if(r.weve){const p=r.weve.split(' — ');r.plans=p[0];r.planNote=p.slice(1).join(' — ');if(e?.weve)e.plans=e.planNote=1}
+  if(e){[...BK,'type','waft','weve'].forEach(k=>delete e[k]);if(!Object.keys(e).length)delete edits.log[d]}}
+ rev='';localStorage.lt_format='4';persist()}
 function persist(){try{localStorage.lt_store=JSON.stringify(store);localStorage.lt_edits=JSON.stringify(edits);localStorage.lt_conn=JSON.stringify(conn);localStorage.lt_rev=JSON.stringify(rev);localStorage.lt_url=JSON.stringify(url)}catch(e){problem='This browser is not saving entries.'}}
 function put(tab,id,field,value){
  value=String(value??'');const r=store[tab][id]||(store[tab][id]={});
  if((r[field]??'')===value)return;
  r[field]=value;(edits[tab][id]=edits[tab][id]||{})[field]=1;
  persist();showStatus();clearTimeout(timer);timer=setTimeout(sync,1500)}
-const log=date=>store.log[date]||{},routine=date=>store.routine[date]||{};
-function setLog(date,field,value){put('log',date,field,value);put('log',date,'type',dayType(date))}
+const log=d=>store.log[d]||{},routine=d=>store.routine[d]||{};
 const pending=()=>TABS.reduce((n,t)=>n+Object.keys(edits[t]).length,0);
 
-// ---- Scoring
-const dayType=date=>log(date).type||([0,6].includes(day(date).getDay())?'Weekend':'Weekday');
-const weekend=date=>dayType(date)=='Weekend',scoredAt=(date,b)=>!weekend(date)||WEEKEND_SCORED.includes(b);
-const items=(date,b)=>BLOCKS[b].items.filter(i=>!(Array.isArray(i)&&weekend(date))).map(i=>Array.isArray(i)?i[0]:i);
-const ticked=(date,b)=>items(date,b).filter(i=>routine(date)[col(b,i)]=='1').length;
-function rescore(date,syncing){ // block score = your mark, or worked out from the checkboxes. Untouched blocks are left alone
- BK.forEach(b=>{const r=routine(date),mark=r[markCol(b)]||'';
-  if(!mark&&!BLOCKS[b].items.some(i=>(r[col(b,Array.isArray(i)?i[0]:i)]??'')!==''))return;
-  const n=ticked(date,b),over=date<today,auto=!scoredAt(date,b)?(over?'Open':''):!n?(over?'0':''):n==items(date,b).length?'2':'1';
-  const v=mark&&mark!='Auto'?mark:auto,have=log(date)[b]??'';
-  if(syncing&&!v&&(have=='0'||have=='Open'))return; // another device, already on the next day, closed this one
-  if((log(date)[b]??'')!==v)setLog(date,b,v)})}
-const used=date=>Object.keys(log(date)).some(k=>!COMPUTED.includes(k)&&log(date)[k])||Object.values(routine(date)).some(v=>v!=='');
-function score(date,b){ // what a block counts as: 0, 1, 2, Open, or '' if there is nothing to count yet
- const v=String(log(date)[b]??'');if(v!=='')return v;
- if(!used(date))return '';
- return !scoredAt(date,b)?'Open':date<today?'0':''}
-const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
-const nums=(date)=>BK.map(b=>score(date,b)).filter(v=>['0','1','2'].includes(v)).map(Number);
-const habitPct=date=>{const v=avg(nums(date));return v==null?null:Math.round(v*50)};
-const felt=date=>avg(RATINGS.map(k=>+log(date)[k]).filter(Boolean));
-function lights(date){ // older days hold a time, newer ones a band
- const v=log(date).lights||'',i=LIGHTS.indexOf(v);if(i>=0)return i;
- const m=/^(\d+):(\d\d)(?::\d\d)?\s*([AP]M)?/i.exec(v);if(!m)return null;
- let h=+m[1];if(m[3])h=h%12+(/p/i.test(m[3])?12:0);h+=m[2]/60;if(h<12)h+=24;return h<=22.5?0:h<=23.5?1:2}
+// ---- Scoring. The sheet's script uses the same rules.
+const weekend=d=>[0,6].includes(day(d).getDay());
+const items=(d,b)=>B[b].items.filter(i=>d>=(i.since||START)&&(!i.until||d<=i.until)&&!(weekend(d)&&i.weekdays));
+const ticks=(d,b)=>items(d,b).filter(i=>routine(d)[i.id]=='1').length;
+const skipped=(d,b)=>routine(d)['mark.'+b]=='Open',optional=(d,b)=>weekend(d)&&!B[b].weekend;
+const open=(d,b)=>skipped(d,b)||b=='dinner'&&!!log(d).plans||optional(d,b);
+const used=d=>Object.keys(log(d)).some(k=>k!='type'&&!(d>=START&&BK.includes(k))&&log(d)[k])||Object.values(routine(d)).some(v=>v!=='');
+function score(d,b){ // 2 all done, 1 some, 0 none by the end of the day, Open if it didn't apply, '' if nothing to say yet
+ if(d<START)return log(d)[b]??'';
+ const n=items(d,b).length,done=ticks(d,b);
+ return n&&done==n?'2':open(d,b)?(used(d)||d>=today?'Open':''):done?'1':d<today&&used(d)?'0':''}
+const num=(d,b)=>{const v=score(d,b);return v===''||v=='Open'?null:+v};
+const habitPct=d=>{const v=avg(BK.map(b=>num(d,b)).filter(v=>v!=null));return v==null?null:Math.round(v*50)};
+const felt=d=>avg(RATINGS.map(k=>+log(d)[k]).filter(Boolean));
+const lights=d=>{const i=LIGHTS.indexOf(log(d).lights);return i<0?null:i};
+const clock=i=>{if(i==null)return '–';const m=Math.round((1320+i*30)/5)*5,h=Math.floor(m/60);return (h>23?12:h-12)+':'+String(m%60).padStart(2,'0')};
 function streaks(good){ // good(date): true, false, or null for not logged. Today unlogged does not break a streak
  let now=0,best=0,run=0,d=good(today)===true?today:plus(today,-1);
  while(good(d)===true&&now<3650){now++;d=plus(d,-1)}
- for(let i=729;i>=0;i--){run=good(plus(today,-i))===true?run+1:0;best=Math.max(best,run)}
+ for(const x of last(730)){run=good(x)===true?run+1:0;best=Math.max(best,run)}
  return {now,best:Math.max(best,now)}}
 
-// ---- Tasks
+// ---- To-dos. One with a Day shows on that day; one without waits on its List in the Plan tab.
 const tasks=()=>Object.entries(store.tasks).map(([id,t])=>({id,...t})).filter(t=>!t.Deleted&&t.Text).sort((a,b)=>a.Order-b.Order||(a.id<b.id?-1:1));
-const shows=(t,date)=>t.Done?t.Done==date:date==today?t.Day<=date:t.Day==date; // unfinished tasks carry over to today
-const blockTasks=(date,b)=>tasks().filter(t=>!t.Parent&&t.Block==b&&shows(t,date));
-function addTask(text,block,parent=''){
+const shows=(t,d)=>!!t.Day&&(t.Done?t.Done==d:d==today?t.Day<=d:t.Day==d); // unfinished ones carry over to today
+const blockTasks=(d,b)=>tasks().filter(t=>!t.Parent&&(t.Block||'afternoon')==b&&shows(t,d));
+const listTasks=l=>tasks().filter(t=>!t.Parent&&!t.Day&&(t.List||SOON[0])==l&&(!t.Done||t.Done==today));
+const lists=()=>[...new Set([...LISTS,...tasks().filter(t=>!t.Done&&t.List).map(t=>t.List),...extra])].filter(l=>!SOON.includes(l));
+function addTask(text,at){
  const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const last=tasks().filter(t=>(t.Parent||'')==parent&&t.Block==block).at(-1);
- const f={Text:text,Block:block,Parent:parent,Order:last?+last.Order+1:1,Day:cur,Added:today};
+ const f={Text:text,Block:at.block||'',List:at.list||'',Parent:at.parent||'',Order:tasks().reduce((m,t)=>Math.max(m,+t.Order||0),0)+1,Day:at.day||'',Added:today};
  for(const k in f)if(f[k]!=='')put('tasks',id,k,f[k]);return id}
-function noteDeepWork(date,was){ // finished Morning tasks fill the Deep Work column
- const all=tasks().filter(t=>t.Block=='morning'&&!t.Parent),names=all.map(t=>t.Text).concat(was||[]);
- const typed=String(log(date).deep||'').split('; ').filter(x=>x&&!names.includes(x));
- const text=[...typed,...all.filter(t=>t.Done==date).map(t=>t.Text)].join('; ');
- if(text!==(log(date).deep||''))setLog(date,'deep',text)}
+function noteDone(d,was){ // finished Morning and Evening to-dos fill the Deep Work and Advancing Activity columns
+ for(const[b,f]of[['morning','deep'],['dinner','learn']]){
+  const all=tasks().filter(t=>t.Block==b&&!t.Parent),names=all.map(t=>t.Text).concat(was||[]);
+  const typed=String(log(d)[f]||'').split('; ').filter(x=>x&&!names.includes(x));
+  put('log',d,f,[...typed,...all.filter(t=>t.Done==d).map(t=>t.Text)].join('; '))}}
 
 // ---- Sync
 function showStatus(){const n=pending();$('#status').textContent=!conn?'Connect':busy?'Syncing':n?'Not saved to sheet yet':'Synced'+(synced?' '+synced:'');$('#problem').textContent=problem}
@@ -161,12 +179,12 @@ async function sync(){
  if(busy){timer=setTimeout(sync,2000);return}
  busy=true;showStatus();const sent={};
  TABS.forEach(t=>{sent[t]={};for(const id in edits[t]){sent[t][id]={};for(const f in edits[t][id])sent[t][id][f]=store[t][id]?.[f]??''}});
- const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),45000);
+ const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),90000);
  try{
   // A plain string body keeps this a simple request: Apps Script cannot answer a CORS preflight.
-  const res=await fetch(conn.url,{method:'POST',body:JSON.stringify({v:3,key:conn.key,today,rev,edits:sent}),credentials:'omit',signal:stop.signal});
+  const res=await fetch(conn.url,{method:'POST',body:JSON.stringify({v:4,key:conn.key,today,rev,layout:LAYOUT,edits:sent}),credentials:'omit',signal:stop.signal});
   let j;try{j=JSON.parse(await res.text())}catch(e){throw Error('the web app did not answer. Check its access is set to Anyone')}
-  if(j.v!==3&&!/key/i.test(j.error))throw Error('the Apps Script code needs updating to version 3');
+  if(j.v!==4&&!/key/i.test(j.error))throw Error('the Apps Script code needs updating to version 4');
   if(!j.ok)throw Error(j.error);
   TABS.forEach(t=>{
    for(const id in sent[t]){for(const f in sent[t][id])if((store[t][id]?.[f]??'')===sent[t][id][f])delete edits[t][id][f];
@@ -177,153 +195,178 @@ async function sync(){
    for(const id in edits[t])next[id]={...next[id],...Object.fromEntries(Object.keys(edits[t][id]).map(f=>[f,store[t][id][f]]))};
    store[t]=next});
   rev=j.rev;if(/^https:\/\/docs\.google\.com\//.test(j.url))url=j.url;synced=new Date().toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});
-  problem='';Object.keys(store.routine).forEach(d=>rescore(d,true));persist();redraw()
+  problem='';persist();redraw()
  }catch(e){problem='Not synced: '+(e.name=='AbortError'?'timed out':/fetch|load failed|network/i.test(e.message)?'no connection':e.message)+'. Entries are kept on this device.'}
  clearTimeout(limit);busy=false;showStatus()}
-const typing=()=>document.activeElement.matches('input[type=text],input[type=password],input[type=date]');
+const typing=()=>document.activeElement.matches('input:not([type=checkbox]),select');
 const redraw=()=>{if(view!='Settings'&&!typing()&&!drag)render()};
 function wake(){const now=logDay();if(now!=today){if(cur==today)cur=now;today=now;folds={};redraw()}sync()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 addEventListener('online',sync);setInterval(()=>{if(!document.hidden)wake()},60000);
 
-// ---- Drawing
-const pills=(k,list,v)=>`<div class="pills">${list.map(o=>`<button data-pick="${k}" data-v="${o}" class="${v==o?'on':''}" aria-pressed="${v==o}">${o}</button>`).join('')}</div>`;
-const field=(k,v,label)=>`<input class="text" type="text" data-field="${k}" value="${esc(v)}" placeholder="${label}" aria-label="${label}" autocomplete="off">`;
-const label=d=>d==today?'Today':d==plus(today,1)?'Tomorrow':d==plus(today,-1)?'Yesterday':'';
-const dateBar=()=>{
- const n=tasks().filter(t=>!t.Parent&&!t.Done&&shows(t,cur)).length,p=habitPct(cur),bits=[cur>today||p==null?'':cur<today?`Habits ${p}%`:`${nums(cur).filter(v=>v==2).length} of ${BK.filter(b=>score(cur,b)!='Open').length} blocks nailed`,n?count(n,'task')+' left':''].filter(Boolean).join(' · ');
- return `<div class="bar"><button data-step="-1" aria-label="Previous day">‹</button><label class="date"><span>${label(cur)?label(cur)+', ':''}${day(cur).toLocaleDateString('en-CA',{weekday:label(cur)?'short':'long',month:'short',day:'numeric'})}</span><small>${bits||'Tap to pick a day'}</small><input type="date" id="pick" value="${cur}" max="${plus(today,7)}" aria-label="Pick a day"></label><button data-step="1" aria-label="Next day" ${cur>=plus(today,7)?'disabled':''}>›</button></div>${cur==today?'':`<button data-today="1" class="text">Back to today</button>`}`};
-const nowBlock=()=>{const d=new Date();let h=d.getHours()+d.getMinutes()/60;if(h<4)h+=24;return BK.find(b=>h<BLOCKS[b].until)};
-const isOpen=b=>folds[cur+b]??(cur>today||cur==today&&b==nowBlock());
+// ---- Drawing: Today
+const seg=(attr,list,on,cls=()=>'on')=>`<div class="seg">${list.map(([v,t,say])=>`<button ${attr} data-v="${v}" class="${on===v?cls(v):''}" aria-pressed="${on===v}"${say?` aria-label="${say}"`:''}>${t}</button>`).join('')}</div>`;
+const cleanSeg=(h,d)=>{const v=(store.days[d]||{})[h.id]??'';return seg(`data-habit="${esc(h.id)}"`,[['1','Clean'],['0','Slipped']],v,v=>v=='1'?'v2':'v0')};
+const nowBlock=()=>{const d=new Date();let h=d.getHours()+d.getMinutes()/60;if(h<4)h+=24;return BK.find(b=>h<B[b].until)};
+const unfolded=b=>folds[cur+b]??(cur==today&&b==nowBlock());
+const dateLabel=d=>d==today?'Today':d==plus(today,-1)?'Yesterday':'';
+function dateBar(){
+ const n=tasks().filter(t=>!t.Parent&&!t.Done&&shows(t,cur)).length,p=habitPct(cur),live=BK.filter(b=>score(cur,b)!='Open');
+ const bits=[cur<today?(p==null?'':`Habits ${p}%`):`${live.filter(b=>num(cur,b)==2).length} of ${live.length} sections nailed`,n?count(n,'to-do')+' left':''].filter(Boolean).join(' · ');
+ return `<div class="bar"><button data-step="-1" aria-label="Previous day">‹</button><label class="date"><span>${dateLabel(cur)?dateLabel(cur)+', ':''}${day(cur).toLocaleDateString('en-CA',{weekday:dateLabel(cur)?'short':'long',month:'short',day:'numeric'})}</span><small>${bits||'Not logged'}</small><input type="date" id="pick" value="${cur}" max="${today}" aria-label="Pick a day"></label><button data-step="1" aria-label="Next day" ${cur>=today?'disabled':''}>›</button></div>${cur==today?'':'<button data-today="1" class="text">Back to today</button>'}`}
+function editor(t){
+ const when=t.Day?(t.Day==plus(today,1)?'Tomorrow':'Today'):t.List||SOON[0],ls=lists();
+ return `<div class="block" style="padding:10px;margin:6px 0"><input class="text" type="text" id="edit" value="${esc(t.Text)}" aria-label="Edit to-do" autocomplete="off">
+ ${t.Parent||t.Done?'':`<div class="pills">${['Today','Tomorrow',...SOON].map(w=>`<button data-when="${w}" class="${when==w?'on':''}" aria-pressed="${when==w}">${w}</button>`).join('')}<select id="tolist" aria-label="Move to a list" class="${ls.includes(when)?'on':''}"><option value="">Lists</option>${ls.map(l=>`<option ${when==l?'selected':''}>${esc(l)}</option>`).join('')}</select></div>${t.Day?seg('data-section="1"',WORK.map(b=>[b,B[b].name]),t.Block||'afternoon'):''}`}
+ <div class="pills" style="margin-bottom:0"><button data-act="ok">Save</button>${t.Parent?'':'<button data-act="sub">Add subtask</button>'}<button data-act="del">Delete</button></div></div>`}
 function taskRow(t){
- const kids=tasks().filter(k=>k.Parent==t.id),late=!t.Done&&!t.Parent&&t.Day<cur;
- return `<li data-task="${esc(t.id)}" class="${t.Done?'done':''}"><div class="row">${editing==t.id?`<input class="text" type="text" id="edit" value="${esc(t.Text)}" aria-label="Edit task" autocomplete="off"></div><div class="edit"><button data-act="ok">Save</button>${t.Parent?'':`<button data-act="sub">Add subtask</button>${t.Done?'':`<button data-act="later">${cur==today?'Move to tomorrow':'Move to today'}</button>`}`}<button data-act="del">Delete</button></div>`
- :`<span class="tick"><input type="checkbox" id="c-${esc(t.id)}" data-done="${esc(t.id)}" aria-label="${esc(t.Text)}" ${t.Done?'checked':''}></span><button class="name" data-act="edit">${esc(t.Text)}${late?` <small>from ${short(t.Day)}</small>`:''}</button><button class="grip" data-grip="1" aria-label="Reorder ${esc(t.Text)}. Use arrow keys">⠿</button></div>`}
- ${kids.length?`<ul class="sub" data-list="${esc(t.Block)}">${kids.map(taskRow).join('')}</ul>`:''}${subFor==t.id?`<input class="text add" type="text" data-add="${esc(t.Block)}" data-parent="${esc(t.id)}" placeholder="Add subtask" aria-label="Add subtask" autocomplete="off">`:''}</li>`}
+ const kids=tasks().filter(k=>k.Parent==t.id),late=!t.Done&&!t.Parent&&t.Day&&view=='Today'&&t.Day<cur;
+ return `<li data-task="${esc(t.id)}" class="${t.Done?'done':''}">${editing==t.id?editor(t)
+ :`<div class="row"><span class="tick"><input type="checkbox" id="c-${esc(t.id)}" data-done="${esc(t.id)}" aria-label="${esc(t.Text)}" ${t.Done?'checked':''}></span><button class="name" data-act="edit">${esc(t.Text)}${late?` <small>from ${short(t.Day)}</small>`:''}</button><button class="grip" data-grip="1" aria-label="Reorder ${esc(t.Text)}. Use arrow keys">⠿</button></div>`}
+ ${kids.length?`<ul class="sub">${kids.map(taskRow).join('')}</ul>`:''}${subFor==t.id?`<input class="text add" type="text" data-parent="${esc(t.id)}" placeholder="Add subtask" aria-label="Add subtask" autocomplete="off">`:''}</li>`}
+const adder=(id,label,at)=>`<input class="text add" type="text" id="add-${esc(id)}" data-add="${esc(JSON.stringify(at))}" placeholder="${esc(label)}" aria-label="${esc(label)}" autocomplete="off">`;
 function renderBlock(b){
- const r=log(cur),rt=routine(cur),list=items(cur,b),n=ticked(cur,b),v=score(cur,b),open=isOpen(b),future=cur>today,ts=blockTasks(cur,b),left=ts.filter(t=>!t.Done).length;
- const m=rt[markCol(b)]||'',byHand=m&&m!='Auto',live=cur==today&&!byHand&&v=='1'&&n; // still in progress, so no verdict yet
- const label=live?n+' of '+list.length:v===''?(n?n+' of '+list.length:''):v=='Open'?(n?'Open, '+n+' done':'Open'):['Skipped','Partial','Nailed'][v]+(v=='1'&&n?` ${n}/${list.length}`:'');
- const chip=future?`<span class="chip">${left||'No'} task${left==1?'':'s'}</span>`:`<span>${left?`<span class="chip">${left} to do</span>`:''}${label?`<span class="chip ${live?'':'v'+esc(v)}">${label}</span>`:''}</span>`;
- let h=`<section class="block"><button class="head" data-fold="${b}" aria-expanded="${open}"><span>${BLOCKS[b].name}</span>${chip}</button>`;
- if(!open)return h+'</section>';
+ const r=log(cur),list=items(cur,b),n=ticks(cur,b),v=score(cur,b),on=unfolded(b),ts=blockTasks(cur,b),left=ts.filter(t=>!t.Done).length,old=cur<START;
+ const why=skipped(cur,b)?'Not today':b=='dinner'&&r.plans?r.plans:optional(cur,b)?'Optional':'Open';
+ const chip=v=='Open'?`<span class="chip vOpen">${esc(why)}${n?' · '+n+' done':''}</span>`:v==='2'?'<span class="chip v2">Nailed</span>':v==='1'?(cur==today?`<span class="chip">${n} of ${list.length}</span>`:'<span class="chip v1">Partial</span>'):v==='0'?'<span class="chip v0">Skipped</span>':'';
+ let h=`<section class="block"><button class="head" data-fold="${b}" aria-expanded="${on}"><span>${B[b].name}</span><span>${left?`<span class="chip">${left} to do</span>`:''}${chip}</span></button>`;
+ if(!on)return h+'</section>';
  h+='<div class="body">';
- if(!future){
-  if(b=='wakeup'){const l=lights(cur);h+=`<div class="mute">Lights out last night</div>${pills('lights',LIGHTS,l==null?'':LIGHTS[l])}`}
-  if(b=='winddown')h+=RATINGS.map(k=>`<div class="bar"><span>${cap(k)}</span>${pills(k,[1,2,3,4,5],r[k])}</div>`).join('')
-   +habits().filter(h=>!h.Retired).map(h=>{const c=clean(h.id)(cur);return `<div class="bar"><span>${esc(h.Name)}</span><div class="pills">${[['1','Clean'],['0','Slipped']].map(([x,t])=>`<button data-habit="${esc(h.id)}" data-v="${x}" class="${c===(x=='1')?'v'+(x=='1'?2:0):''}" aria-pressed="${c===(x=='1')}">${t}</button>`).join('')}</div></div>`}).join('');
-  h+=list.map((i,x)=>`<div class="row"><label><input type="checkbox" id="r-${b}${x}" data-item="${esc(i)}" data-b="${b}" ${rt[col(b,i)]=='1'?'checked':''}><em>${i}</em></label></div>`).join('');
-  if(b=='dinner')h+=field('learn',r.learn,'Advancing activity detail');
- }
- h+=`<ul data-list="${b}">${ts.map(taskRow).join('')}</ul>`;
- if(b=='morning'&&r.deep&&!tasks().some(t=>t.Done==cur&&t.Block=='morning'))h+=`<p class="mute">Deep work: ${esc(r.deep)}</p>`;
- h+=`<input class="text add" type="text" id="add-${b}" data-add="${b}" placeholder="${b=='morning'?'Add deep work task':'Add task'}" aria-label="Add ${BLOCKS[b].name} task" autocomplete="off">`;
- if(!future){const old=!m&&!n&&r[b]&&!list.some(i=>rt[col(b,i)])?r[b]:'',on=byHand?m:old||'Auto';
-  h+=scoring==b||byHand?`<div class="mute" style="margin-top:12px">Score${scoredAt(cur,b)?'':' (weekends count this block only if you set one)'}</div><div class="pills marks">${[['Auto','Auto'],['2','Nailed'],['1','Partial'],['0','Skipped'],['Open','Open']].map(([x,t])=>`<button data-mark="${b}" data-v="${x}" class="${on==x?'on':''}" aria-pressed="${on==x}">${t}</button>`).join('')}</div>`:`<button class="link" data-scoring="${b}">Set the score myself</button>`}
+ if(b=='wakeup')h+=`<div class="lights"><span class="mute">Lights out</span>${seg('data-pick="lights"',LIGHTS.map((l,i)=>[l,LIGHT_TAGS[i],i==4?'Midnight or later':'By '+l]),r.lights)}</div>`;
+ if(b=='winddown')h+=`<div class="rate">${RATINGS.map(k=>`<div><div class="mute">${cap(k)}</div>${seg(`data-pick="${k}"`,[['1','1',cap(k)+' low'],['2','2',cap(k)+' fine'],['3','3',cap(k)+' high']],r[k],v=>'v'+(v-1))}</div>`).join('')}</div>`
+  +habits().filter(h=>!h.Retired).map(h=>`<div class="duo"><span>${esc(h.Name)}</span>${cleanSeg(h,cur)}</div>`).join('');
+ h+=list.map(i=>`<div class="row"><label><input type="checkbox" id="r-${i.id}" data-item="${i.id}" ${routine(cur)[i.id]=='1'?'checked':''}><em>${i.name}</em></label>${i.id=='night.plan'?'<button class="link" data-goto="Plan">Open Plan</button>':''}</div>`).join('');
+ if(old)h+='<p class="mute">Logged before these habits started, so only the score was kept.</p>';
+ h+=`<ul data-drop="${esc(JSON.stringify({block:b}))}">${ts.map(taskRow).join('')}</ul>`;
+ const text=b=='morning'?r.deep:b=='dinner'?r.learn:'';if(text&&!tasks().some(t=>t.Done==cur&&t.Block==b))h+=`<p class="mute">${esc(text)}</p>`;
+ if(B[b].add)h+=adder(b,B[b].add,{block:b,day:cur});
+ if(!old&&b=='dinner')h+=r.plans||asking==cur?`<div class="mute" style="margin-top:12px">Evening plans</div><div class="pills">${PLANS.map(p=>`<button data-pick="plans" data-v="${p}" class="${r.plans==p?'on':''}" aria-pressed="${r.plans==p}">${p}</button>`).join('')}</div>${r.plans?`<input class="text" type="text" data-field="planNote" value="${esc(r.planNote)}" placeholder="Note (optional)" aria-label="Note about the evening" autocomplete="off">`:''}`:'<div class="foot"><button class="link" data-ask="1">Had plans tonight?</button></div>';
+ else if(!old&&!optional(cur,b))h+=`<div class="foot"><button class="link" data-skip="${b}">${skipped(cur,b)?'Count this section after all':'Not today'}</button></div>`;
  return h+'</div></section>'}
-function renderToday(){
- const r=log(cur),we=weekend(cur),marked=a=>a.some(b=>routine(cur)[markCol(b)]=='Open'||!we&&r[b]=='Open');
- let h=dateBar()+BK.map(renderBlock).join('');
- if(cur>today)return h;
- const act=(k,q)=>{const[c,...n]=String(r[k]||'').split(' — ');return `<div class="mute" style="margin-top:8px">${q}</div>${pills(k,ACTIVITIES,c)}${c?field(k+'_note',n.join(' — '),'Note (optional)'):''}`};
- const a=we||marked(['wakeup','morning','lunch','afternoon']),b=we||marked(['dinner','winddown']);
- if(a||b){const open=folds[cur+'notes']??!we,said=[r.waft,r.weve].filter(Boolean).map(x=>x.split(' — ')[0]).join(', ');
-  h+=`<section class="block"><button class="head" data-fold="notes" aria-expanded="${open}"><span>${we?'How you spent it':'What took over'}</span><span class="chip">${esc(said)}</span></button>${open?`<div class="body">${a?act('waft','Daytime'):''}${b?act('weve','Evening'):''}</div>`:''}</section>`}
- return h+`<h2>Day settings</h2><div class="pills set">${['Weekday','Weekend'].map(t=>`<button data-type="${t}" class="${dayType(cur)==t?'on':''}" aria-pressed="${dayType(cur)==t}">${t}</button>`).join('')}</div><p class="mute">${we?'Only Wake-up and Wind-down count toward your score.':'All six blocks count. Use Weekend for holidays and days off.'}</p><button data-rest="1">Day got away from me: mark the rest open</button>`}
+const renderToday=()=>dateBar()+BK.map(renderBlock).join('');
 
+// ---- Drawing: Plan
+function renderPlan(){
+ const tom=plus(today,1),fold=(id,name,n,body,on=true)=>{const o=folds['plan'+id]??on;return `<section class="block"><button class="head" data-fold="${esc(id)}" data-plan="1" aria-expanded="${o}"><span>${esc(name)}</span><span class="chip">${n||''}</span></button>${o?`<div class="body">${body}</div>`:''}</section>`};
+ const listBody=(l,i)=>`<ul data-drop="${esc(JSON.stringify({list:l}))}">${listTasks(l).map(taskRow).join('')}</ul>${adder('list'+i,'Add to '+l,{list:l})}`,left=l=>listTasks(l).filter(t=>!t.Done).length;
+ const tomorrow=WORK.map(b=>`<div class="mute" style="margin-top:6px">${B[b].name}</div><ul data-drop="${esc(JSON.stringify({block:b,day:tom}))}">${blockTasks(tom,b).map(taskRow).join('')}</ul>${adder('tom-'+b,B[b].add,{block:b,day:tom})}`).join('');
+ return fold('tom','Tomorrow, '+day(tom).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}),WORK.reduce((n,b)=>n+blockTasks(tom,b).filter(t=>!t.Done).length,0),tomorrow)
+ +SOON.map((l,i)=>fold('soon'+i,l,left(l),listBody(l,'s'+i))).join('')
+ +'<h2>Ongoing</h2>'+lists().map((l,i)=>fold('l-'+l,l,left(l),listBody(l,i),false)).join('')
+ +'<input class="text add" type="text" id="newlist" data-newlist="1" placeholder="New list" aria-label="New list" autocomplete="off"><p class="mute">Tap a to-do to give it a day or move it to another list.</p>'}
+
+// ---- Drawing: Habits
 const habits=()=>Object.entries(store.habits).map(([id,h])=>({id,...h})).filter(h=>h.Name).sort((a,b)=>a.Order-b.Order);
-const clean=id=>date=>{const v=(store.days[date]||{})[id]??'';return v===''?null:v=='1'};
-const last=n=>[...Array(n)].map((_,i)=>plus(today,i-n+1));
+const clean=id=>d=>{const v=(store.days[d]||{})[id]??'';return v===''?null:v=='1'};
 const strip=(cls,label)=>`<div class="strip" role="img" aria-label="${label}">${last(30).map(d=>`<i class="${cls(d)}" title="${short(d)}"></i>`).join('')}</div><div class="bar mute" style="margin:0"><span>${short(last(30)[0])}</span><span>Today</span></div>`;
-const count=(n,w)=>n+' '+w+(n==1?'':'s');
-const longest=h=>streaks(clean(h.id)).best;
 function renderHabits(){
  const all=habits(),live=all.filter(h=>!h.Retired),old=all.filter(h=>h.Retired);
- return (live.length?'<p class="mute">Tap a day: once for clean, twice for slipped, again to clear.</p>':'')+live.map(h=>{const c=clean(h.id),s=streaks(c),n=last(30).filter(d=>c(d)).length;
+ return live.map(h=>{const c=clean(h.id),s=streaks(c),n=last(30).filter(d=>c(d)).length;
   return `<section class="block"><div class="body" style="padding-top:12px">${manage?`<div class="edit"><input class="text" type="text" data-rename="${esc(h.id)}" value="${esc(h.Name)}" aria-label="Habit name" autocomplete="off"><button data-retire="${esc(h.id)}">Retire</button></div>`:`<strong>${esc(h.Name)}</strong>`}
-  <div class="week">${last(7).map(d=>{const v=c(d);return `<button id="h-${esc(h.id)}-${d}" data-cycle="${esc(h.id)}" data-on="${d}" class="${v==null?'':'v'+(v?2:0)}" aria-label="${day(d).toLocaleDateString('en-CA',{weekday:'long'})}: ${v==null?'not logged':v?'clean':'slipped'}">${day(d).toLocaleDateString('en-CA',{weekday:'short'})}<b>${v==null?+d.slice(8):v?'✓':'✕'}</b></button>`}).join('')}</div>
+  <div class="week">${last(7).map(d=>{const v=c(d);return `<button id="h-${esc(h.id)}-${d}" data-cycle="${esc(h.id)}" data-on="${d}" class="${v==null?'':'v'+(v?2:0)}" aria-label="${wday(d,'long')}: ${v==null?'not logged':v?'clean':'slipped'}">${wday(d)}<b>${v==null?+d.slice(8):v?'✓':'✕'}</b></button>`}).join('')}</div>
   <div class="stats"><div><b>${s.now}</b><span class="mute">current streak</span></div><div><b>${s.best}</b><span class="mute">best streak</span></div><div><b>${n}</b><span class="mute">clean of last 30</span></div></div>
   ${strip(d=>c(d)==null?'':'v'+(c(d)?2:0),n+' clean days of the last 30')}</div></section>`}).join('')
  +(live.length?'':'<p>No habits yet. Press Edit habits to add one.</p>')
  +`<div class="bar"><button data-manage="1">${manage?'Done':'Edit habits'}</button></div>`
  +(manage?(live.length<MAX_HABITS?`<input class="text add" type="text" id="newhabit" data-newhabit="1" placeholder="Add habit" aria-label="Add habit" autocomplete="off">`:'<p class="mute">Three is the limit. Retire one to add another.</p>')
- +(old.length?'<h2>Retired</h2>'+old.map(h=>`<div class="bar"><span>${esc(h.Name)} <span class="mute">best streak ${longest(h)}</span></span>${live.length<MAX_HABITS?`<button data-revive="${esc(h.id)}">Bring back</button>`:''}</div>`).join(''):''):'')}
+ +(old.length?'<h2>Retired</h2>'+old.map(h=>`<div class="bar"><span>${esc(h.Name)} <span class="mute">best streak ${streaks(clean(h.id)).best}</span></span>${live.length<MAX_HABITS?`<button data-revive="${esc(h.id)}">Bring back</button>`:''}</div>`).join(''):''):'')
+ +(live.length?'<p class="mute">Tap a day: once for clean, twice for slipped, again to clear.</p>':'')}
 
-const mean=(days,f)=>avg(days.map(f).filter(v=>v!=null&&!isNaN(v)));
-const show=(v,u='')=>v==null?'–':u=='%'?Math.round(v)+u:v.toFixed(1);
-const rate=(d,k)=>log(d)[k]?+log(d)[k]:null;
+// ---- Drawing: Weekly
+const pct=v=>v==null?'–':Math.round(v)+'%',one=v=>v==null?'–':v.toFixed(1);
 function renderWeekly(){
  const now=last(7),prev=last(14).slice(0,7),logged=now.filter(used).length;
- const rows=[['Weekday habits',d=>weekend(d)?null:habitPct(d),'%'],['Weekend habits',d=>weekend(d)?habitPct(d):null,'%'],...RATINGS.map(k=>[cap(k),d=>rate(d,k),''])].map(([n,f,u])=>[n,show(mean(now,f),u),show(mean(prev,f),u)]);
- const nights=a=>{const l=a.map(lights).filter(x=>x!=null);return l.length?l.filter(x=>x==0).length+' of '+l.length:'–'};
- rows.push(['Lights out by 10:30',nights(now),nights(prev)]);
- habits().filter(h=>!h.Retired).forEach(h=>rows.push([h.Name,...[now,prev].map(a=>a.some(d=>clean(h.id)(d)!=null)?a.filter(d=>clean(h.id)(d)).length+' of 7':'–')]));
- const blocks=BK.map(b=>[BLOCKS[b].name,mean(now,d=>{const v=score(d,b);return ['0','1','2'].includes(v)?+v:null})]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]),lines=[];
- if(blocks.length>1&&blocks[0][1]<blocks.at(-1)[1])lines.push(`Strongest block: ${blocks.at(-1)[0]}. Weakest: ${blocks[0][0]}.`);
- const early=last(30).filter(d=>lights(d)==0&&habitPct(d)!=null),late=last(30).filter(d=>lights(d)>0&&habitPct(d)!=null);
- if(early.length>2&&late.length>2)lines.push(`Past 30 days: habits averaged ${show(mean(early,habitPct),'%')} after lights out by 10:30 and ${show(mean(late,habitPct),'%')} after later nights.`);
- const all=tasks().filter(t=>!t.Parent),done=all.filter(t=>now.includes(t.Done)),open=all.filter(t=>!t.Done&&t.Day<=today).sort((a,b)=>a.Day<b.Day?-1:1);
- if(all.length)lines.push(`${count(done.length,'task')} finished, ${open.length} still open${open.length&&open[0].Day<today?`. Oldest: ${open[0].Text}, from ${short(open[0].Day)}`:''}.`);
- const openDays=now.flatMap(d=>BK.filter(b=>scoredAt(d,b)&&log(d)[b]=='Open')).length;
- if(openDays)lines.push(`${count(openDays,'block')} marked Open, not counted.`);
- const notes=now.flatMap(d=>[log(d).deep,log(d).learn,log(d).waft,log(d).weve].filter(Boolean).map(v=>short(d)+': '+v));
- if(!logged&&!prev.some(used))return '<h2>Last 7 days</h2><p>Nothing logged in the past two weeks. Tick something on Today and your week will build up here.</p>';
- summary=['Review my last 7 days and suggest one change.',`Days logged: ${logged}/7`,...rows.map(x=>`${x[0]}: ${x[1]} (week before ${x[2]})`),'Blocks out of 2: '+blocks.map(x=>x[0]+' '+show(x[1])).join(', '),...lines,...notes].join('\n');
- return `<h2>Last 7 days</h2><p class="mute">${short(now[0])} to ${short(now[6])}, ${logged} of 7 days logged</p><table><tr><th></th><th>Last 7</th><th>Before</th></tr>${rows.map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${lines.map(l=>`<p>${esc(l)}</p>`).join('')}${notes.length?`<h2>Notes</h2><p>${notes.map(esc).join('<br>')}</p>`:''}<button data-copy="1">Copy summary for Claude</button>`}
+ if(!logged&&!prev.some(used))return '<h2>Last 7 days</h2><p>Nothing logged in the past two weeks. Tick something on Today and your week builds up here.</p>';
+ const two=f=>[mean(now,f),mean(prev,f)],[hp,hq]=two(habitPct),[lo,lp]=two(lights),[fe,fp]=two(felt);
+ const main=tasks().filter(t=>!t.Parent),done=main.filter(t=>now.includes(t.Done)),before=main.filter(t=>prev.includes(t.Done)).length;
+ const vs=(a,b,text)=>a==null||b==null?'no earlier week yet':text;
+ const tile=(big,name,sub)=>`<div class="tile"><span>${name}</span><b>${big}</b><span>${sub}</span></div>`;
+ const tiles=tile(pct(hp),'Habits',vs(hp,hq,Math.round(hp)==Math.round(hq)?'same as last week':`${hp>hq?'▲':'▼'} ${Math.abs(Math.round(hp)-Math.round(hq))} from ${pct(hq)}`))
+  +tile(clock(lo),'Average lights out',vs(lo,lp,'was '+clock(lp)))+tile(one(fe),'Wellbeing, out of 3',vs(fe,fp,'was '+one(fp)))+tile(done.length,'To-dos finished',before?'was '+before:'none the week before');
+ const sign={2:'✓',1:'–',0:'✕',Open:'',"":''},say={2:'nailed',1:'partial',0:'skipped',Open:'open',"":'not logged'};
+ const grid=`<div class="wk"><span></span>${now.map(d=>`<span class="mute">${wday(d,'narrow')}<br>${+d.slice(8)}</span>`).join('')}
+ ${BK.map(b=>`<span class="n">${B[b].name}</span>`+now.map(d=>{const v=score(d,b);return `<i class="${v===''?'':'v'+esc(v)}" role="img" aria-label="${B[b].name}, ${wday(d,'long')}: ${say[v]}">${sign[v]}</i>`}).join('')).join('')}<div class="gap"></div>
+ ${habits().filter(h=>!h.Retired).map(h=>`<span class="n">${esc(h.Name)}</span>`+now.map(d=>{const v=clean(h.id)(d);return `<i class="${v==null?'':'v'+(v?2:0)}" role="img" aria-label="${wday(d,'long')}: ${v==null?'not logged':v?'clean':'slipped'}">${v==null?'':v?'✓':'✕'}</i>`}).join('')).join('')}
+ <span class="n">Lights out</span>${now.map(d=>{const v=lights(d),q=v==null?'':v<2?2:v==2?1:0;return `<i class="${q===''?'':'v'+q}" role="img" title="${log(d).lights||''}" aria-label="${wday(d,'long')}: ${v==null?'not logged':log(d).lights}">${sign[q]}</i>`}).join('')}<span class="n">Wellbeing</span>${now.map(d=>`<span class="t">${felt(d)?one(felt(d)):'·'}</span>`).join('')}</div>`;
+ const blocks=BK.map(b=>[B[b].name,...two(d=>num(d,b))]).filter(x=>x[1]!=null),lines=[];
+ const bars=blocks.map(([n,a,p])=>`<div class="cmp"><span>${n}</span><i class="${p==null?'nop':''}" style="--w:${a*50}%;--p:calc(${(p||0)*50}% - 1px)"></i><span>${pct(a*50)}${p==null?'':` <span class="mute">was ${pct(p*50)}</span>`}</span></div>`).join('');
+ const rank=[...blocks].sort((a,b)=>a[1]-b[1]);
+ if(rank.length>1&&rank[0][1]<rank.at(-1)[1])lines.push(`Strongest section: ${rank.at(-1)[0]}. Weakest: ${rank[0][0]}.`);
+ const m=last(30),early=m.filter(d=>lights(d)!=null&&lights(d)<2&&habitPct(d)!=null),late=m.filter(d=>lights(d)>1&&habitPct(d)!=null);
+ if(early.length>2&&late.length>2)lines.push(`Past 30 days: habits averaged ${pct(mean(early,habitPct))} after lights out by 10:30 and ${pct(mean(late,habitPct))} after later nights.`);
+ const plans=now.filter(d=>log(d).plans);if(plans.length)lines.push(`${count(plans.length,'evening')} with plans: ${plans.map(d=>wday(d)+' '+log(d).plans.toLowerCase()).join(', ')}.`);
+ const waiting=main.filter(t=>!t.Done&&t.Day&&t.Day<today).sort((a,b)=>a.Day<b.Day?-1:1);
+ if(waiting.length)lines.push(`${count(waiting.length,'to-do')} carried over. Oldest: ${waiting[0].Text}, from ${short(waiting[0].Day)}.`);
+ const notes=[...now].reverse().filter(d=>log(d).deep||log(d).learn).map(d=>[d,log(d).deep,log(d).learn]);
+ summary=['Review my last 7 days and suggest one change.',`Days logged: ${logged}/7`,`Habits ${pct(hp)} (week before ${pct(hq)}), lights out ${clock(lo)} (${clock(lp)}), wellbeing ${one(fe)}/3 (${one(fp)}), to-dos finished ${done.length} (${before})`,
+  ...now.map(d=>`${wday(d)} ${short(d)}: ${BK.map(b=>B[b].name+' '+say[score(d,b)]).join(', ')}; lights out ${log(d).lights||'not logged'}`),...habits().filter(h=>!h.Retired).map(h=>`${h.Name}: ${now.filter(d=>clean(h.id)(d)).length} clean of 7`),...lines,...notes.map(([d,a,b])=>`${short(d)}: ${[a&&'Deep work: '+a,b&&'Advancing: '+b].filter(Boolean).join('. ')}`)].join('\n');
+ return `<div class="bar"><h2 style="margin:8px 0">Last 7 days</h2><span class="mute">${logged} of 7 logged</span></div><div class="tiles">${tiles}</div><h2>Day by day</h2><div class="card">${grid}</div>
+ ${bars?`<h2>By section</h2><div class="card">${bars}${blocks.some(x=>x[2]!=null)?'<p class="mute" style="margin:6px 0 0">The line marks the week before.</p>':''}</div>`:''}
+ ${lines.length?`<h2>What stands out</h2><div class="card"><ul class="done-list">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
+ ${notes.length?`<h2>What you moved forward</h2><div class="card"><ul class="done-list">${notes.map(([d,a,b])=>`<li><span class="mute">${wday(d)}, ${short(d)}</span>${a?'<br>'+esc(a):''}${b?'<br>'+esc(b):''}</li>`).join('')}</ul></div>`:''}
+ <p><button data-copy="1">Copy summary for Claude</button></p>`}
 
+// ---- Drawing: Trends
 function renderTrends(){
- const days=last(range),size=range>30?7:1,month=last(30);
- const top=`<div class="pills set" style="margin-top:12px">${[[30,'30 days'],[91,'3 months'],[364,'1 year']].map(([n,t])=>`<button data-range="${n}" class="${range==n?'on':''}" aria-pressed="${range==n}">${t}</button>`).join('')}</div>`;
- if(!days.some(used)&&!days.some(d=>lights(d)!=null))return top+'<p>Nothing logged in this period yet.</p>';
+ const days=last(range),size=range>30?7:1,month=last(30),n=days.filter(used).length;
+ const top=`<div style="margin-top:12px">${seg('data-range="1"',[['30','30 days'],['91','3 months'],['364','1 year']],String(range))}</div>`;
+ if(!n&&!days.some(d=>lights(d)!=null))return top+'<p>Nothing logged in this period yet.</p>';
  const groups=[];for(let i=0;i<days.length;i+=size)groups.push(days.slice(i,i+size));
- const x=i=>22+i*(274/(groups.length-1)),line=(f,m,c)=>{let gap=true,d='',dots='';groups.forEach((g,i)=>{const v=mean(g,f);if(v==null){gap=true;return}const y=(105-v*m).toFixed(1);d+=(gap?'M':'L')+x(i).toFixed(1)+' '+y;dots+=`<circle cx="${x(i).toFixed(1)}" cy="${y}" r="2" fill="${c}"><title>${short(g[0])}: ${v.toFixed(1)}</title></circle>`;gap=false});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`+dots};
- const l=days.map(lights).filter(v=>v!=null),s=streaks(d=>{const v=lights(d);return v==null?null:v==0});
- const bar=(name,v,text)=>`<div class="meter"><span>${name}</span><i style="--w:${Math.round(v*100)}%"></i><span>${text}</span></div>`;
- const checks=BK.map(b=>{const rows=BLOCKS[b].items.map(i=>Array.isArray(i)?i[0]:i).map(i=>{const v=days.filter(d=>items(d,b).includes(i)).map(d=>routine(d)[col(b,i)]).filter(v=>v==='1'||v==='0'),n=v.filter(v=>v==='1').length;return v.length?bar(i,n/v.length,n+' of '+v.length):''}).join('');return rows?`<h3 class="mute" style="margin:12px 0 0">${BLOCKS[b].name}</h3>${rows}`:''}).join('');
- return top+`<h2>Habits and wellbeing</h2><p><b style="color:var(--c2)">● Habit %</b> &nbsp; <b style="color:var(--c1)">● Wellbeing, out of 5</b>${size>1?'<br><span class="mute">Weekly averages</span>':''}</p><svg viewBox="0 0 300 120" width="100%" fill="currentColor" font-size="8" role="img" aria-label="Habit percent and wellbeing over time"><path d="M22 5H296M22 55H296M22 105H296" stroke="var(--line)"/><text x="0" y="8">100</text><text x="0" y="58">50</text><text x="0" y="108">0</text>${line(habitPct,1,'var(--c2)')}${line(felt,20,'var(--c1)')}<text x="22" y="118">${short(days[0])}</text><text x="296" y="118" text-anchor="end">Today</text></svg>
- <h2>Lights out</h2><div class="stats"><div><b>${s.now}</b><span class="mute">nights in a row by 10:30</span></div><div><b>${l.filter(v=>v==0).length} of ${l.length}</b><span class="mute">logged nights by 10:30</span></div></div>${strip(d=>{const v=lights(d);return v==null?'':'v'+(2-v)},'Lights out, last 30 nights')}<p class="mute">Green by 10:30, amber by 11:30, red later, grey not logged.</p>
- <h2>Block averages</h2>${BK.map(b=>{const v=mean(days,d=>{const v=score(d,b);return ['0','1','2'].includes(v)?+v:null});return v==null?'':bar(BLOCKS[b].name,v/2,Math.round(v*50)+'%')}).join('')}
- <h2>Checklist</h2>${checks||'<p class="mute">Each item\'s completion rate appears here once you have a day of ticks.</p>'}
- <h2>Last 30 days, block by block</h2><div class="grid" role="img" aria-label="Block scores for the last 30 days">${BK.map(b=>`<span>${BLOCKS[b].name}</span>`+month.map(d=>`<i class="${score(d,b)===''?'':'v'+esc(score(d,b))}" title="${short(d)}"></i>`).join('')).join('')}</div><p class="mute">Green nailed, amber partial, red skipped, striped open, grey not logged. To fix a day, go to Today and tap the date.</p>`}
+ const x=i=>30+i*(264/(groups.length-1)),line=(f,y,c)=>{let gap=true,d='',dots='';groups.forEach((g,i)=>{const v=mean(g,f);if(v==null){gap=true;return}d+=(gap?'M':'L')+x(i).toFixed(1)+' '+y(v).toFixed(1);dots+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2" fill="${c}"><title>${short(g[0])}: ${v.toFixed(1)}</title></circle>`;gap=false});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`+dots};
+ const chart=(label,ys,body)=>`<svg viewBox="0 0 300 122" width="100%" fill="currentColor" font-size="8" role="img" aria-label="${label}">${ys.map(([y,t])=>`<path d="M30 ${y}H296" stroke="var(--line)"/><text x="0" y="${y+3}">${t}</text>`).join('')}${body}<text x="30" y="120">${short(days[0])}</text><text x="296" y="120" text-anchor="end">Today</text></svg>`;
+ const y=i=>10+i*23,l=days.map(lights).filter(v=>v!=null),s=streaks(d=>{const v=lights(d);return v==null?null:v<2});
+ const dots=groups.map((g,i)=>{const v=mean(g,lights);return v==null?'':`<path d="M${x(i).toFixed(1)} 10V${y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1.5"/><circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.4" fill="var(--c${v<=1?2:v<=2?1:0})"><title>${short(g[0])}: ${clock(v)}</title></circle>`}).join('');
+ const bed=l.length?`<div class="stats"><div><b>${clock(avg(l))}</b><span class="mute">average</span></div><div><b>${Math.round(l.filter(v=>v<2).length/l.length*100)}%</b><span class="mute">by 10:30</span></div><div><b>${s.now}</b><span class="mute">night streak</span></div><div><b>${s.best}</b><span class="mute">best streak</span></div></div>${chart('Lights out by night',LIGHT_TAGS.map((t,i)=>[y(i),t]),`<rect x="30" y="4" width="266" height="29" fill="var(--c2)" opacity=".13"/>${dots}`)}<p class="mute">Each dot is ${size>1?'a week\'s average':'a night'}. The shaded band is your 10:30 target.</p>`:'<p class="mute">Pick a time in Wake-up and your nights appear here.</p>';
+ const bar=(name,v,text,sub)=>`<div class="meter ${sub||''}"><span>${name}</span><i style="--w:${Math.round(v*100)}%"></i><span>${text}</span></div>`;
+ const tracked=days.filter(d=>d>=START&&d<today&&used(d)),sections=BK.map(b=>{const v=mean(days,d=>num(d,b));if(v==null)return '';
+  return bar(`<b>${B[b].name}</b>`,v/2,pct(v*50))+B[b].items.map(i=>{const t=tracked.filter(d=>items(d,b).includes(i)&&(!open(d,b)||routine(d)[i.id]=='1')),k=t.filter(d=>routine(d)[i.id]=='1').length;return t.length?bar(i.name.replace(/ \(.*\)/,''),k/t.length,k+' of '+t.length,'sub'):''}).join('')}).join('');
+ const kinds={};tracked.forEach(d=>{const k=log(d).plans||'No plans';(kinds[k]=kinds[k]||[]).push(d)});
+ const enough=Object.entries(kinds).filter(k=>k[1].length>2),rows=enough.sort((a,b)=>b[1].length-a[1].length).map(([k,ds])=>{const next=ds.map(d=>plus(d,1));return `<tr><td>${esc(k)} <small>${ds.length}</small></td><td>${clock(mean(next,lights))}</td><td>${one(mean(next,felt))}</td><td>${pct(mean(next,habitPct))}</td></tr>`}).join('');
+ return top+(n<7?`<p class="mute">${count(n,'day')} logged in this period. Patterns get useful after a week or two.</p>`:'')
+ +`<h2>Habits and wellbeing</h2><p><b style="color:var(--c2)">● Habit %</b> &nbsp; <b style="color:var(--c1)">● Wellbeing, 1 to 3</b>${size>1?'<br><span class="mute">Weekly averages</span>':''}</p>${chart('Habit percent and wellbeing over time',[[8,'100%'],[56,'50%'],[104,'0%']],line(habitPct,v=>104-v*.96,'var(--c2)')+line(felt,v=>104-(v-1)*48,'var(--c1)'))}
+ <h2>Lights out</h2>${bed}
+ <h2>Sections and their habits</h2>${sections||'<p class="mute">Fills in as sections are scored.</p>'}
+ <h2>What evenings lead to</h2>${enough.length>1?`<table><tr><th style="text-align:left">Evening</th><th>Lights out</th><th>Next day felt</th><th>Next day habits</th></tr>${rows}</table><p class="mute">Shown once a kind of evening has happened three times.</p>`:'<p class="mute">Once you have logged at least three evenings with plans and three without, this compares your bedtime, mood and habits after each kind.</p>'}
+ <h2>Last 30 days</h2><div class="grid" role="img" aria-label="Section scores for the last 30 days">${BK.map(b=>`<span>${B[b].name}</span>`+month.map(d=>{const v=score(d,b);return `<i class="${v===''?'':'v'+esc(v)}" title="${short(d)}"></i>`}).join('')).join('')}</div><p class="mute">Green nailed, amber partial, red skipped, striped open, grey not logged. To fix a day, go to Today and tap the date.</p>`}
 const renderSettings=()=>conn?`<h2>Sync</h2><p>This device is connected to your sheet.</p>${synced?`<p class="mute">Last synced at ${synced}</p>`:''}<div class="pills"><button data-sync="1">Sync now</button>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open the Sheet</a>`:''}<button data-forget="1">Disconnect or change key</button></div><p class="mute">Entries stay on this device, including any not synced yet.</p>`
  :`<h2>Connect to your sheet</h2><p>Enter these once on each device. They stay in this browser and are only sent to Google.</p><p><input class="text" type="text" id="url" placeholder="Web app URL" aria-label="Web app URL" autocomplete="off"></p><p><input class="text" type="password" id="key" placeholder="Private key" aria-label="Private key" autocomplete="off"></p><button data-connect="1">Connect</button><p id="msg" role="status"></p>`;
 function render(){
  const focus=document.activeElement.id;
  document.querySelectorAll('[data-view]').forEach(b=>b.className=b.dataset.view==view?'on':'');
- $('#app').innerHTML={Today:renderToday,Habits:renderHabits,Weekly:renderWeekly,Trends:renderTrends,Settings:renderSettings}[view]();
+ $('#app').innerHTML={Today:renderToday,Plan:renderPlan,Habits:renderHabits,Weekly:renderWeekly,Trends:renderTrends,Settings:renderSettings}[view]();
  if(focus)document.getElementById(focus)?.focus()}
 let toastTimer,undo;
 function toast(text,fn){undo=fn;$('#toast span').textContent=text;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,7000)}
 $('#toast button').onclick=()=>{undo();$('#toast').hidden=true;render()};
 
 // ---- Taps and typing
-document.querySelector('nav').onclick=e=>{const v=e.target.dataset.view;if(v){view=v;cur=today;editing=subFor=null;scoring='';manage=false;render();scrollTo(0,0)}}; // every tab opens on today
-$('#status').onclick=()=>{view='Settings';render()};
+function go(v){view=v;cur=today;editing=subFor=null;asking='';manage=false;render();scrollTo(0,0)} // every tab opens on today
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.view)go(e.target.dataset.view)};
+$('#status').onclick=()=>go('Settings');
+function moveTo(id,to){const was={Day:store.tasks[id].Day||'',List:store.tasks[id].List||'',Block:store.tasks[id].Block||''};for(const k in to)put('tasks',id,k,to[k]);editing=null;return ()=>{for(const k in was)put('tasks',id,k,was[k])}}
 $('#app').onclick=async e=>{
  if(e.target.id=='pick'){try{e.target.showPicker()}catch(x){}return}
  const box=e.target.closest('.tick')?.querySelector('input');if(box&&e.target!=box){box.click();return}
  const t=e.target.closest('button,input[type=checkbox]');if(!t)return;
  const d=t.dataset,id=t.closest('[data-task]')?.dataset.task,task=store.tasks[id];
  if(d.grip)return;
- if(d.item){put('routine',cur,col(d.b,d.item),t.checked?'1':'0');put('log',cur,'type',dayType(cur));rescore(cur);}
- else if(d.done){const on=cur>today?today:cur;put('tasks',d.done,'Done',t.checked?on:'');noteDeepWork(on)}
- else if(d.fold)folds[cur+d.fold]=t.getAttribute('aria-expanded')!='true';
- else if(d.scoring)scoring=d.scoring;
+ if(d.item)put('routine',cur,d.item,t.checked?'1':'0');
+ else if(d.done){const on=view=='Today'?cur:today;put('tasks',d.done,'Done',t.checked?on:'');noteDone(on)}
+ else if(d.fold)folds[(d.plan?'plan':cur)+d.fold]=t.getAttribute('aria-expanded')!='true';
+ else if(d.skip)put('routine',cur,'mark.'+d.skip,skipped(cur,d.skip)?'':'Open');
+ else if(d.ask)asking=cur;
+ else if(d.goto){go(d.goto);return}
+ else if(d.pick){const off=log(cur)[d.pick]==d.v;put('log',cur,d.pick,off?'':d.v);if(off&&d.pick=='plans')put('log',cur,'planNote','')}
  else if(d.today)cur=today;
- else if(d.range)range=+d.range;
+ else if(d.range)range=+d.v;
  else if(d.cycle){const v=(store.days[d.on]||{})[d.cycle]??'';put('days',d.on,d.cycle,v===''?'1':v=='1'?'0':'')}
- else if(d.mark){put('routine',cur,markCol(d.mark),d.v);rescore(cur);scoring=''}
- else if(d.pick){const v=d.pick=='lights'?LIGHTS[lights(cur)]:String(log(cur)[d.pick]||'').split(' — ')[0];setLog(cur,d.pick,v==d.v?'':d.v)}
- else if(d.type){put('log',cur,'type',d.type);rescore(cur)}
- else if(d.rest){const date=cur,left=BK.filter(b=>(log(date)[b]??'')==='');left.forEach(b=>put('routine',date,markCol(b),'Open'));rescore(date);
-  toast(count(left.length,'block')+' marked open',()=>{left.forEach(b=>put('routine',date,markCol(b),'Auto'));rescore(date)})}
  else if(d.step)cur=plus(cur,+d.step);
-
  else if(d.act=='edit'){editing=id;subFor=null;render();$('#edit').focus();return}
  else if(d.act=='ok')editing=subFor=null;
  else if(d.act=='sub'){editing=null;subFor=id;render();$('[data-parent]').focus();return}
- else if(d.act=='later'){const was=task.Day,to=cur==today?plus(today,1):today;put('tasks',id,'Day',to);editing=null;toast(to==today?'Moved to today':'Moved to tomorrow',()=>put('tasks',id,'Day',was))}
- else if(d.act=='del'){put('tasks',id,'Deleted','1');editing=null;const date=cur;noteDeepWork(date,[task.Text]);toast('Task deleted',()=>{put('tasks',id,'Deleted','');noteDeepWork(date)})}
+ else if(d.when){const w=d.when,to=w=='Today'||w=='Tomorrow'?{Day:w=='Today'?today:plus(today,1),Block:task.Block||'afternoon'}:{Day:'',List:w};toast('Moved to '+w.toLowerCase(),moveTo(id,to));if(to.Day)editing=id}
+ else if(d.section)put('tasks',id,'Block',d.v);
+ else if(d.act=='del'){put('tasks',id,'Deleted','1');editing=null;const on=task.Done||cur;noteDone(on,[task.Text]);toast('To-do deleted',()=>{put('tasks',id,'Deleted','');noteDone(on)})}
  else if(d.habit){const v=(store.days[cur]||{})[d.habit]??'';put('days',cur,d.habit,v==d.v?'':d.v)}
  else if(d.manage)manage=!manage;
  else if(d.retire){const h=d.retire;put('habits',h,'Retired',today);toast('Habit retired, history kept',()=>put('habits',h,'Retired',''))}
@@ -339,38 +382,42 @@ $('#app').onclick=async e=>{
  render()};
 $('#app').oninput=e=>{ // saved as you type
  const d=e.target.dataset,v=e.target.value.trim();
- if(e.target.id=='edit'){const id=e.target.closest('[data-task]').dataset.task,was=store.tasks[id].Text;if(v){put('tasks',id,'Text',v);if(store.tasks[id].Done)noteDeepWork(store.tasks[id].Done,[was])}}
+ if(e.target.id=='edit'){const id=e.target.closest('[data-task]').dataset.task,was=store.tasks[id].Text;if(v){put('tasks',id,'Text',v);if(store.tasks[id].Done)noteDone(store.tasks[id].Done,[was])}}
  else if(d.rename){if(v)put('habits',d.rename,'Name',v)}
- else if(d.field?.endsWith('_note')){const f=d.field.slice(0,-5),c=String(log(cur)[f]||'').split(' — ')[0];setLog(cur,f,v?c+' — '+v:c)}
- else if(d.field)setLog(cur,d.field,v)};
+ else if(d.field)put('log',cur,d.field,v)};
 function commit(el){const d=el.dataset,v=el.value.trim();if(!v)return false;
- if(d.add){el.value='';addTask(v,d.add,d.parent||'');return true}
+ if(d.add){el.value='';addTask(v,JSON.parse(d.add));return true}
+ if(d.parent){el.value='';const p=store.tasks[d.parent];addTask(v,{parent:d.parent,block:p.Block,list:p.List,day:p.Day});return true}
+ if(d.newlist){el.value='';if(!SOON.includes(v)&&!lists().includes(v))extra.push(v);folds['planl-'+v]=true;return true}
  if(d.newhabit){el.value='';const twin=habits().find(h=>h.Name.toLowerCase()==v.toLowerCase());if(twin){put('habits',twin.id,'Retired','');return true} // same name: bring it back with its history
   const base=v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'habit';let id=base,n=2;while(store.habits[id])id=base+'-'+n++;
   put('habits',id,'Name',v);put('habits',id,'Started',today);put('habits',id,'Order',Math.max(0,...habits().filter(h=>h.id!=id).map(h=>+h.Order||0))+1);return true}}
-$('#app').addEventListener('change',e=>{if(e.target.id=='pick'){const v=e.target.value;if(v&&v<=plus(today,7))cur=v;e.target.blur();render();return}
+$('#app').addEventListener('change',e=>{
+ if(e.target.id=='pick'){const v=e.target.value;if(v&&v<=today)cur=v;e.target.blur();render();return}
+ if(e.target.id=='tolist'){const l=e.target.value,id=e.target.closest('[data-task]').dataset.task;if(l){e.target.blur();toast('Moved to '+l,moveTo(id,{Day:'',List:l}));render()}return}
  if(commit(e.target))setTimeout(redraw,300)}); // the pause lets the tap that ended typing land first
 $('#app').onkeydown=e=>{
  const t=e.target;
  if(e.key=='Enter'&&t.matches('input[type=text]')){
   if(t.id=='edit'){editing=null;t.blur();render()}
-  else if(t.dataset.add||t.dataset.newhabit){const sel=t.dataset.parent?'[data-parent]':'#'+t.id,more=commit(t);if(!more)subFor=null;t.blur();render();if(more)$(sel)?.focus()}
+  else if(t.dataset.add||t.dataset.newhabit||t.dataset.parent){const id=t.id,more=commit(t);if(!more)subFor=null;t.blur();render();if(more)(id?document.getElementById(id):$('[data-parent]'))?.focus()}
+  else if(t.dataset.newlist){const l=t.value.trim();if(commit(t)){t.blur();render();document.getElementById('add-list'+lists().indexOf(l))?.focus()}}
   else t.blur()}
  if(e.key=='Escape'&&(editing||subFor)){editing=subFor=null;t.blur();render()}
  if(t.dataset.grip&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();const li=t.closest('li'),sib=e.key=='ArrowUp'?li.previousElementSibling:li.nextElementSibling;
   if(sib){e.key=='ArrowUp'?sib.before(li):sib.after(li);place(li);t.focus()}}};
 
-// ---- Drag to reorder. Tasks can move between open blocks; subtasks stay under their task.
+// ---- Drag to reorder, or to move a to-do between sections and lists. Subtasks stay under their task.
 function place(li){
- const id=li.dataset.task,ord=el=>el?.matches('[data-task]')?+store.tasks[el.dataset.task].Order:null,a=ord(li.previousElementSibling),b=ord(li.nextElementSibling),block=li.parentElement.dataset.list;
+ const id=li.dataset.task,ord=el=>el?.matches('[data-task]')?+store.tasks[el.dataset.task].Order:null,a=ord(li.previousElementSibling),b=ord(li.nextElementSibling),at=li.parentElement.dataset.drop,t=store.tasks[id];
  if(a!=null||b!=null)put('tasks',id,'Order',a==null?b-1:b==null?a+1:(a+b)/2);
- if(store.tasks[id].Block!=block){put('tasks',id,'Block',block);tasks().filter(t=>t.Parent==id).forEach(t=>put('tasks',t.id,'Block',block));if(store.tasks[id].Done)noteDeepWork(store.tasks[id].Done,[store.tasks[id].Text])}}
+ if(at){const to=JSON.parse(at),was=t.Block;if(to.block)put('tasks',id,'Block',to.block);if(to.list){put('tasks',id,'List',to.list);put('tasks',id,'Day','')}else if(to.day)put('tasks',id,'Day',to.day);if(t.Done&&was!=t.Block)noteDone(t.Done,[t.Text])}}
 $('#app').onpointerdown=e=>{const g=e.target.closest('.grip');if(!g||e.button)return;drag=g.closest('li');drag.classList.add('drag');e.preventDefault()};
 addEventListener('pointermove',e=>{
  if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY),sub=store.tasks[drag.dataset.task].Parent;
- let li=el?.closest('li');if(li&&!sub)while(li.parentElement.closest('li'))li=li.parentElement.closest('li');
+ let li=el?.closest('li[data-task]');if(li&&!sub)while(li.parentElement.closest('li'))li=li.parentElement.closest('li');
  if(li&&li!=drag&&!drag.contains(li)&&(!sub||li.parentElement==drag.parentElement)){const r=li.getBoundingClientRect();e.clientY<r.top+r.height/2?li.before(drag):li.after(drag)}
- else if(!li&&!sub){const ul=el?.closest('.block')?.querySelector('ul[data-list]');if(ul&&!ul.children.length)ul.append(drag)}});
+ else if(!li&&!sub){const add=el?.closest('.add'),ul=add?.previousElementSibling?.matches('ul[data-drop]')?add.previousElementSibling:null;if(ul&&!ul.contains(drag))ul.append(drag)}});
 const drop=()=>{if(!drag)return;const li=drag;drag=null;li.classList.remove('drag');place(li);render()};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 
