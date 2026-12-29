@@ -20,7 +20,7 @@ h1{font-size:18px;margin:0}h2{font-size:17px;margin:28px 0 8px}
 #status{font-size:14px;color:var(--mute);text-align:right}
 #problem:empty{display:none}#problem{margin:4px 0;font-size:14px;color:var(--c0)}
 @media(prefers-color-scheme:dark){#problem{color:#f0958e}}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}nav button{padding:8px 0;font-size:15px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}nav button{padding:8px 0;font-size:14px;min-width:0}@media(max-width:359px){nav{gap:3px}nav button{font-size:12px}}
 @media(max-width:600px){body{padding-bottom:calc(130px + env(safe-area-inset-bottom))}nav{position:fixed;z-index:2;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}#toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}}
 .on{border-color:var(--fg);font-weight:600;box-shadow:inset 0 0 0 1px var(--fg)}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pills button{padding:6px 12px}.set button{flex:1}
@@ -67,34 +67,54 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:8px 4px
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 .wk{display:grid;grid-template-columns:minmax(76px,auto) repeat(7,1fr);gap:3px;align-items:center;font-size:14px}.wk>*{text-align:center;overflow-wrap:anywhere}.wk .n{text-align:left;padding-right:4px}.wk i{height:30px;border-radius:5px;background:var(--line);font-style:normal;font-weight:700;display:grid;place-items:center}
 .wk i.v2{background:var(--c2)}.wk i.v1{background:var(--c1)}.wk i.v0{background:var(--c0)}.wk i.vOpen{background:repeating-linear-gradient(45deg,var(--card) 0 4px,var(--line) 4px 8px)}.wk .t{color:var(--mute);font-size:12px;min-height:26px;display:grid;place-items:center}
+.wk .sec{grid-column:1/-1;font-weight:700;margin-top:6px}
 .gap{height:6px;grid-column:1/-1}
 .cmp{display:grid;grid-template-columns:78px 1fr 98px;gap:10px;align-items:center;min-height:32px}.cmp i{position:relative;height:10px;border-radius:5px;background:var(--line)}.cmp i::before{content:'';position:absolute;inset:0 auto 0 0;border-radius:5px;width:var(--w);background:var(--c2)}.cmp i::after{content:'';position:absolute;top:-3px;bottom:-3px;left:var(--p);width:3px;background:var(--fg)}.cmp i.nop::after{display:none}.cmp>span:last-child{text-align:right;font-size:14px;white-space:nowrap}
 .meter.sub{padding-left:14px;color:var(--mute);font-size:14px;min-height:26px}.meter.sub i{height:5px}
 .done-list{margin:0;padding:0}.done-list li{padding:8px 0;border-bottom:1px solid var(--line)}.done-list li:last-child{border:0}
+.pick{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px}.pick::before{content:'+';color:var(--c2);font-weight:700;padding-right:10px}
+.btn.day{position:relative;padding:6px 12px;width:auto;margin:0}.day input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.day:focus-within{outline:2px solid var(--c2)}
+.sunk{border-top:1px solid var(--line);margin-top:6px}
+.start{flex:none;border-color:var(--c2);color:var(--c2);font-weight:600;padding:4px 12px}
+@media(prefers-color-scheme:dark){.start{color:#7cc9a6;border-color:#7cc9a6}}
+:is(#sit,#trip){width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));background:#0d181d;color:#dce8ec;text-align:center}
+:is(#sit,#trip)[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+:is(#sit,#trip) button{background:none;border-color:#3b5059;color:inherit}:is(#sit,#trip) button.on{background:#dce8ec;color:#0d181d;border-color:#dce8ec;box-shadow:none}
+:is(#sit,#trip) .big{background:#2f7d5b;border-color:#2f7d5b;color:#fff;font-weight:600;min-width:180px;min-height:52px}
+:is(#sit,#trip) svg{width:min(76vw,320px,46vh);height:auto}:is(#sit,#trip) .set{display:grid;grid-template-columns:auto auto;gap:12px 14px;align-items:center;text-align:left}:is(#sit,#trip) .set span{color:#9db1b9;font-size:15px}
+:is(#sit,#trip) p{margin:0;color:#9db1b9;max-width:34ch;font-size:15px}:is(#sit,#trip) h2{margin:0;font-weight:600}
+#trip{transition:background .6s}#trip.over{background:#7a3d12}#trip.over button{border-color:#c98a5c}#trip.over .big{background:#fff;border-color:#fff;color:#5a2b0a}#trip.over p{color:#f3dcc9}
+#run{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:2;background:#0d181d;color:#dce8ec;border-color:#0d181d;font-weight:600;margin:4px 0 8px}#run[hidden]{display:none}#run.over{background:#7a3d12;border-color:#7a3d12;color:#fff}#run b{font-variant-numeric:tabular-nums;font-size:18px}
+.trip{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:56px}.trip:last-of-type{border:0}.trip small{color:var(--mute)}
+.step{display:flex;align-items:center;gap:8px}.step b{min-width:64px;text-align:center}
+.pairs{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:10px 0}.line{width:100%;border-bottom:1px solid var(--line);border-radius:0;min-height:44px}.name small+small::before{content:'· '}
+button:disabled{opacity:.4;cursor:default}
 select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 8px;max-width:100%}
 td small{color:var(--mute)}
 </style></head><body>
 <div class="bar"><h1>Life Tracker</h1><button id="status" class="plain" aria-label="Sync settings"></button></div>
 <p id="problem" role="status"></p>
-<nav><button data-view="Today">Today</button><button data-view="Plan">Plan</button><button data-view="Habits">Habits</button><button data-view="Weekly">Weekly</button><button data-view="Trends">Trends</button></nav>
+<nav><button data-view="Today">Today</button><button data-view="Plan">Plan</button><button data-view="Timer">Timer</button><button data-view="Habits">Habits</button><button data-view="Weekly">Weekly</button><button data-view="Trends">Trends</button></nav>
+<button id="run" hidden aria-label="Open the running timer"><span></span><b></b></button>
 <main id="app"></main>
+<dialog id="sit" aria-label="Meditation timer"></dialog>
+<dialog id="trip" aria-label="Transition timer"></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
-// ---- The one place that defines your day. The app sends this list to the sheet, which adds columns to match.
-// To reword a habit: change "name" and keep "id". To add one: give it a new id and since:'YYYY-MM-DD'.
-// To drop one: add until:'YYYY-MM-DD' (its last day) so past days keep their score. Raise n by 1 after any change.
-const LAYOUT={n:4,start:'2026-12-28',blocks:[
- {k:'wakeup',name:'Wake-up',until:8.5,weekend:true,items:[{id:'wake.run',name:'Run + sun + stretch'},{id:'wake.meditate',name:'Meditation (15 min)'}]},
+// ---- The starting routine. It is copied to the Sheet on the first sync; after that, change it in the app
+// (Edit routine), not here. start: first day scored habit by habit. from: official start, after which Trends
+// and Insights leave out the practice days before it.
+const DEFAULT={start:'2026-12-27',from:'2027-01-01',blocks:[
+ {k:'wakeup',name:'Wake-up',until:8.5,weekend:true,items:[{id:'wake.run',name:'Run + sun + stretch'},{id:'wake.meditate',name:'Meditation (15 min)',timer:'15/5'}]},
  {k:'morning',name:'Morning',until:12,add:'Add deep work to-do',items:[{id:'morning.media',name:'No phone/media'},{id:'morning.deep',name:'Deep work'}]},
- {k:'lunch',name:'Lunch',until:13.5,items:[{id:'lunch.move',name:'Walk or squats'},{id:'lunch.meditate',name:'Meditate (5 min)'}]},
- {k:'afternoon',name:'Afternoon',until:17.5,add:'Add afternoon to-do',items:[{id:'afternoon.news',name:'News run (email, IB, sites)',weekdays:true},{id:'afternoon.trades',name:'Check mock + make trades',weekdays:true}]},
+ {k:'lunch',name:'Lunch',until:13.5,items:[{id:'lunch.move',name:'Walk or squats'},{id:'lunch.meditate',name:'Meditate (5 min)',timer:'5/0'}]},
+ {k:'afternoon',name:'Afternoon',until:17.5,add:'Add afternoon to-do',items:[{id:'afternoon.news',name:'News run (email, IB, sites)',days:'Weekdays'},{id:'afternoon.trades',name:'Check mock + make trades',days:'Weekdays'}]},
  {k:'dinner',name:'Evening',until:21,add:'Add advancing activity',items:[{id:'evening.lift',name:'Lift + eat before 7pm'},{id:'evening.advance',name:'Advancing activity (read, podcast, build, etc)'}]},
- {k:'winddown',name:'Night',until:29,weekend:true,items:[{id:'night.journal',name:'Journal + reread old entries'},{id:'night.plan',name:'Planner (for tomorrow)'},{id:'night.stretch',name:'Stretch + breathing exercises'}]}]};
+ {k:'winddown',name:'Nighttime',was:'Night',until:29,weekend:true,items:[{id:'night.journal',name:'Journal + reread old entries'},{id:'night.screens',name:'No screens after 10pm'},{id:'night.plan',name:'Planner (for tomorrow)'},{id:'night.stretch',name:'Stretch + breathing exercises'}]}]};
 const PLANS=['Worked late','Work event','Social','Date','Family','Culture','Active','Rest','Errand'];
 const LISTS=['Reading list','Networking','Process backlog'],SOON=['This week','Weekend']; // Plan tab
 const LIGHTS=['10:00 PM','10:30 PM','11:00 PM','11:30 PM','12:00 AM'],LIGHT_TAGS=['10','10:30','11','11:30','12+'];
-const RATINGS=['focus','mood','energy'],MAX_HABITS=3,START=LAYOUT.start;
-const B=Object.fromEntries(LAYOUT.blocks.map(b=>[b.k,b])),BK=LAYOUT.blocks.map(b=>b.k),WORK=BK.filter(b=>B[b].add);
+const RATINGS=['focus','mood','energy'],MAX_HABITS=3,START=DEFAULT.start;
 
 // ---- Helpers
 const $=s=>document.querySelector(s),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),
@@ -107,11 +127,21 @@ const last=(n,end=today)=>[...Array(n)].map((_,i)=>plus(end,i-n+1));
 const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,mean=(days,f)=>avg(days.map(f).filter(v=>v!=null&&!isNaN(v)));
 
 // ---- Data. store mirrors the sheet; edits lists fields not yet sent.
-const TABS=['log','routine','tasks','habits','days'];
+const TABS=['log','routine','tasks','habits','days','sections','items'];
 let conn=load('lt_conn',null),store=load('lt_store',{}),edits=load('lt_edits',{}),rev=load('lt_rev',''),url=load('lt_url','');
 TABS.forEach(t=>{store[t]=store[t]||{};edits[t]=edits[t]||{}});
+if(!Object.keys(store.sections).length)DEFAULT.blocks.forEach(b=>{ // until the first sync, use the starting routine
+ store.sections[b.k]={Name:b.name,Until:String(b.until),Weekend:b.weekend?'Counts':'Optional',Started:START,Add:b.add||''};
+ b.items.forEach((i,n)=>store.items[i.id]={Name:i.name,Days:i.days||'Every day',Started:START,Timer:i.timer||'',Order:String(n+1),Sec:b.k,Habit:i.id})});
+// B holds each section with every habit placement it has ever had; BK is their keys in time order.
+let B={},BK=[];refresh();
+function refresh(){
+ B={};for(const[k,x]of Object.entries(store.sections))if(x.Name&&!x.Deleted)B[k]={k,name:x.Name,until:+x.Until||12,weekend:x.Weekend=='Counts',add:x.Add||'',since:x.Started||START,end:x.Ended||'',items:[]};
+ Object.entries(store.items).filter(([,x])=>x.Name&&!x.Deleted&&B[x.Sec]).sort((a,b)=>a[1].Order-b[1].Order).forEach(([pid,x])=>{const[min,bell]=(x.Timer||'').split('/').map(Number);
+  B[x.Sec].items.push({pid,id:x.Habit,name:x.Name,days:x.Days||'Every day',since:x.Started||START,until:x.Ended||'',timer:min?{min,bell:bell||0}:null})});
+ BK=Object.keys(B).sort((a,b)=>B[a].until-B[b].until)}
 if(load('lt_format',0)<4)upgrade();
-let today=logDay(),cur=today,view='Today',timer,busy=false,problem='',synced='',range=30,editing=null,subFor=null,manage=false,folds={},drag=null,summary='',asking='',extra=[];
+let today=logDay(),cur=today,view='Today',timer,busy=false,problem='',synced='',range=30,editing=null,subFor=null,manage=false,folds={},drag=null,summary='',asking='',picking='',feel='wb',detail='0',eff='',editItem='',editSec='',extra=[];
 function upgrade(){ // entries saved by version 3, including any not sent yet
  const ids={'Wake-up: Run':'wake.run','Wake-up: Meditate':'wake.meditate','Morning: No media':'morning.media','Morning: Deep work':'morning.deep','Lunch: Walk':'lunch.move','Lunch: Meditate':'lunch.meditate','Afternoon: News':'afternoon.news','Afternoon: Trades':'afternoon.trades','Dinner: Advancing activity':'evening.advance','Wind-down: Journal':'night.journal','Wind-down: Agenda':'night.plan','Wind-down: Stretch':'night.stretch'};
  const marks={'Wake-up':'wakeup',Morning:'morning',Lunch:'lunch',Afternoon:'afternoon',Dinner:'dinner','Wind-down':'winddown'};
@@ -130,21 +160,25 @@ function put(tab,id,field,value){
  value=String(value??'');const r=store[tab][id]||(store[tab][id]={});
  if((r[field]??'')===value)return;
  r[field]=value;(edits[tab][id]=edits[tab][id]||{})[field]=1;
+ if(tab=='sections'||tab=='items')refresh();
  persist();showStatus();clearTimeout(timer);timer=setTimeout(sync,1500)}
 const log=d=>store.log[d]||{},routine=d=>store.routine[d]||{};
 const pending=()=>TABS.reduce((n,t)=>n+Object.keys(edits[t]).length,0);
 
 // ---- Scoring. The sheet's script uses the same rules.
 const weekend=d=>[0,6].includes(day(d).getDay());
-const items=(d,b)=>B[b].items.filter(i=>d>=(i.since||START)&&(!i.until||d<=i.until)&&!(weekend(d)&&i.weekdays));
+const exists=(d,b)=>d<START?B[b].since<=START:d>=B[b].since&&(!B[b].end||d<=B[b].end),live=d=>BK.filter(b=>exists(d,b)); // sections in use on a date
+const items=(d,b)=>B[b].items.filter(i=>d>=i.since&&(!i.until||d<=i.until)&&i.days!=(weekend(d)?'Weekdays':'Weekends'));
+const has=(d,b,id)=>items(d,b).some(i=>i.id==id),unique=l=>[...new Map(l.map(i=>[i.id,i])).values()],plain=n=>n.replace(/ \(.*\)/,'');
 const ticks=(d,b)=>items(d,b).filter(i=>routine(d)[i.id]=='1').length;
 const skipped=(d,b)=>routine(d)['mark.'+b]=='Open',optional=(d,b)=>weekend(d)&&!B[b].weekend;
 const open=(d,b)=>skipped(d,b)||b=='dinner'&&!!log(d).plans||optional(d,b);
 const used=d=>Object.keys(log(d)).some(k=>k!='type'&&!(d>=START&&BK.includes(k))&&log(d)[k])||Object.values(routine(d)).some(v=>v!=='');
 function score(d,b){ // 2 all done, 1 some, 0 none by the end of the day, Open if it didn't apply, '' if nothing to say yet
  if(d<START)return log(d)[b]??'';
+ if(!exists(d,b))return '';
  const n=items(d,b).length,done=ticks(d,b);
- return n&&done==n?'2':open(d,b)?(used(d)||d>=today?'Open':''):done?'1':d<today&&used(d)?'0':''}
+ return n&&done==n?'2':open(d,b)||!n?(used(d)||d>=today?'Open':''):done?'1':d<today&&used(d)?'0':''}
 const num=(d,b)=>{const v=score(d,b);return v===''||v=='Open'?null:+v};
 const habitPct=d=>{const v=avg(BK.map(b=>num(d,b)).filter(v=>v!=null));return v==null?null:Math.round(v*50)};
 const felt=d=>avg(RATINGS.map(k=>+log(d)[k]).filter(Boolean));
@@ -157,10 +191,13 @@ function streaks(good){ // good(date): true, false, or null for not logged. Toda
  return {now,best:Math.max(best,now)}}
 
 // ---- To-dos. One with a Day shows on that day; one without waits on its List in the Plan tab.
-const tasks=()=>Object.entries(store.tasks).map(([id,t])=>({id,...t})).filter(t=>!t.Deleted&&t.Text).sort((a,b)=>a.Order-b.Order||(a.id<b.id?-1:1));
+const tasks=()=>Object.entries(store.tasks).map(([id,t])=>({id,...t})).filter(t=>!t.Deleted&&t.Text).sort((a,b)=>(!a.Parent&&!b.Parent&&!a.Done!=!b.Done?(a.Done?1:-1):0)||a.Order-b.Order||(a.id<b.id?-1:1)); // finished ones sink to the bottom
 const shows=(t,d)=>!!t.Day&&(t.Done?t.Done==d:d==today?t.Day<=d:t.Day==d); // unfinished ones carry over to today
-const blockTasks=(d,b)=>tasks().filter(t=>!t.Parent&&(t.Block||'afternoon')==b&&shows(t,d));
-const listTasks=l=>tasks().filter(t=>!t.Parent&&!t.Day&&(t.List||SOON[0])==l&&(!t.Done||t.Done==today));
+const work=d=>live(d).filter(b=>B[b].add);
+const home=(t,d)=>!t.Block&&t.Done?'':B[t.Block]&&exists(d,t.Block)?t.Block:!t.Block&&B.afternoon&&exists(d,'afternoon')?'afternoon':work(d)[0]||live(d).at(-1);
+const blockTasks=(d,b)=>tasks().filter(t=>!t.Parent&&shows(t,d)&&home(t,d)==b);
+const listTasks=l=>tasks().filter(t=>!t.Parent&&!t.Day&&(t.List||SOON[0])==l); // clearing a finished one gives it the day it was done, which takes it off the list
+const waiting=()=>[...(weekend(today)?[...SOON].reverse():SOON),...lists()].map(l=>[l,listTasks(l).filter(t=>!t.Done)]).filter(x=>x[1].length);
 const lists=()=>[...new Set([...LISTS,...tasks().filter(t=>!t.Done&&t.List).map(t=>t.List),...extra])].filter(l=>!SOON.includes(l));
 function addTask(text,at){
  const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -182,9 +219,9 @@ async function sync(){
  const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),90000);
  try{
   // A plain string body keeps this a simple request: Apps Script cannot answer a CORS preflight.
-  const res=await fetch(conn.url,{method:'POST',body:JSON.stringify({v:4,key:conn.key,today,rev,layout:LAYOUT,edits:sent}),credentials:'omit',signal:stop.signal});
+  const res=await fetch(conn.url,{method:'POST',body:JSON.stringify({v:7,key:conn.key,today,rev,layout:DEFAULT,edits:sent}),credentials:'omit',signal:stop.signal});
   let j;try{j=JSON.parse(await res.text())}catch(e){throw Error('the web app did not answer. Check its access is set to Anyone')}
-  if(j.v!==4&&!/key/i.test(j.error))throw Error('the Apps Script code needs updating to version 4');
+  if(j.v!==7&&!/key/i.test(j.error))throw Error('the Apps Script code needs updating to version 7');
   if(!j.ok)throw Error(j.error);
   TABS.forEach(t=>{
    for(const id in sent[t]){for(const f in sent[t][id])if((store[t][id]?.[f]??'')===sent[t][id][f])delete edits[t][id][f];
@@ -194,6 +231,7 @@ async function sync(){
    j[t].forEach(({[key]:id,...row})=>next[id]=row);
    for(const id in edits[t])next[id]={...next[id],...Object.fromEntries(Object.keys(edits[t][id]).map(f=>[f,store[t][id][f]]))};
    store[t]=next});
+  refresh();
   rev=j.rev;if(/^https:\/\/docs\.google\.com\//.test(j.url))url=j.url;synced=new Date().toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});
   problem='';persist();redraw()
  }catch(e){problem='Not synced: '+(e.name=='AbortError'?'timed out':/fetch|load failed|network/i.test(e.message)?'no connection':e.message)+'. Entries are kept on this device.'}
@@ -207,53 +245,75 @@ addEventListener('online',sync);setInterval(()=>{if(!document.hidden)wake()},600
 // ---- Drawing: Today
 const seg=(attr,list,on,cls=()=>'on')=>`<div class="seg">${list.map(([v,t,say])=>`<button ${attr} data-v="${v}" class="${on===v?cls(v):''}" aria-pressed="${on===v}"${say?` aria-label="${say}"`:''}>${t}</button>`).join('')}</div>`;
 const cleanSeg=(h,d)=>{const v=(store.days[d]||{})[h.id]??'';return seg(`data-habit="${esc(h.id)}"`,[['1','Clean'],['0','Slipped']],v,v=>v=='1'?'v2':'v0')};
-const nowBlock=()=>{const d=new Date();let h=d.getHours()+d.getMinutes()/60;if(h<4)h+=24;return BK.find(b=>h<B[b].until)};
+const nowBlock=()=>{const d=new Date();let h=d.getHours()+d.getMinutes()/60;if(h<4)h+=24;return live(today).find(b=>h<B[b].until)||live(today).at(-1)};
 const unfolded=b=>folds[cur+b]??(cur==today&&b==nowBlock());
 const dateLabel=d=>d==today?'Today':d==plus(today,-1)?'Yesterday':'';
 function dateBar(){
- const n=tasks().filter(t=>!t.Parent&&!t.Done&&shows(t,cur)).length,p=habitPct(cur),live=BK.filter(b=>score(cur,b)!='Open');
- const bits=[cur<today?(p==null?'':`Habits ${p}%`):`${live.filter(b=>num(cur,b)==2).length} of ${live.length} sections nailed`,n?count(n,'to-do')+' left':''].filter(Boolean).join(' · ');
+ const n=tasks().filter(t=>!t.Parent&&!t.Done&&shows(t,cur)).length,p=habitPct(cur),counts=live(cur).filter(b=>score(cur,b)!='Open');
+ const bits=[cur<today?(p==null?'':`Habits ${p}%`):counts.length?`${counts.filter(b=>num(cur,b)==2).length} of ${counts.length} sections nailed`:'Nothing counted today',n?count(n,'to-do')+' left':''].filter(Boolean).join(' · ');
  return `<div class="bar"><button data-step="-1" aria-label="Previous day">‹</button><label class="date"><span>${dateLabel(cur)?dateLabel(cur)+', ':''}${day(cur).toLocaleDateString('en-CA',{weekday:dateLabel(cur)?'short':'long',month:'short',day:'numeric'})}</span><small>${bits||'Not logged'}</small><input type="date" id="pick" value="${cur}" max="${today}" aria-label="Pick a day"></label><button data-step="1" aria-label="Next day" ${cur>=today?'disabled':''}>›</button></div>${cur==today?'':'<button data-today="1" class="text">Back to today</button>'}`}
 function editor(t){
- const when=t.Day?(t.Day==plus(today,1)?'Tomorrow':'Today'):t.List||SOON[0],ls=lists();
+ const later=t.Day>plus(today,1),when=later?'':t.Day?(t.Day==plus(today,1)?'Tomorrow':'Today'):t.List||SOON[0],ls=lists();
  return `<div class="block" style="padding:10px;margin:6px 0"><input class="text" type="text" id="edit" value="${esc(t.Text)}" aria-label="Edit to-do" autocomplete="off">
- ${t.Parent||t.Done?'':`<div class="pills">${['Today','Tomorrow',...SOON].map(w=>`<button data-when="${w}" class="${when==w?'on':''}" aria-pressed="${when==w}">${w}</button>`).join('')}<select id="tolist" aria-label="Move to a list" class="${ls.includes(when)?'on':''}"><option value="">Lists</option>${ls.map(l=>`<option ${when==l?'selected':''}>${esc(l)}</option>`).join('')}</select></div>${t.Day?seg('data-section="1"',WORK.map(b=>[b,B[b].name]),t.Block||'afternoon'):''}`}
+ ${t.Parent||t.Done?'':`<div class="pills">${['Today','Tomorrow',...SOON].map(w=>`<button data-when="${w}" class="${when==w?'on':''}" aria-pressed="${when==w}">${w}</button>`).join('')}<label class="btn day ${later?'on':''}">${later?wday(t.Day)+' '+short(t.Day):'Pick a day'}<input type="date" id="today-or-later" min="${today}" value="${later?t.Day:''}" aria-label="Pick a day"></label><select id="tolist" aria-label="Move to a list" class="${ls.includes(when)?'on':''}"><option value="">Lists</option>${ls.map(l=>`<option ${when==l?'selected':''}>${esc(l)}</option>`).join('')}</select></div>${t.Day?seg('data-section="1"',work(today).map(b=>[b,B[b].name]),home(t,today)):''}`}
  <div class="pills" style="margin-bottom:0"><button data-act="ok">Save</button>${t.Parent?'':'<button data-act="sub">Add subtask</button>'}<button data-act="del">Delete</button></div></div>`}
 function taskRow(t){
- const kids=tasks().filter(k=>k.Parent==t.id),late=!t.Done&&!t.Parent&&t.Day&&view=='Today'&&t.Day<cur;
+ const kids=tasks().filter(k=>k.Parent==t.id),late=!t.Done&&!t.Parent&&t.Day&&t.Day<cur,tag=t.Parent||t.Done?'':late?'from '+short(t.Day):t.Day>plus(today,1)?wday(t.Day)+' '+short(t.Day):t.Day&&t.List&&!SOON.includes(t.List)?t.List:'';
  return `<li data-task="${esc(t.id)}" class="${t.Done?'done':''}">${editing==t.id?editor(t)
- :`<div class="row"><span class="tick"><input type="checkbox" id="c-${esc(t.id)}" data-done="${esc(t.id)}" aria-label="${esc(t.Text)}" ${t.Done?'checked':''}></span><button class="name" data-act="edit">${esc(t.Text)}${late?` <small>from ${short(t.Day)}</small>`:''}</button><button class="grip" data-grip="1" aria-label="Reorder ${esc(t.Text)}. Use arrow keys">⠿</button></div>`}
+ :`<div class="row"><span class="tick"><input type="checkbox" id="c-${esc(t.id)}" data-done="${esc(t.id)}" aria-label="${esc(t.Text)}" ${t.Done?'checked':''}></span><button class="name" data-act="edit">${esc(t.Text)}${tag?` <small>${esc(tag)}</small>`:''}</button><button class="grip" data-grip="1" aria-label="Reorder ${esc(t.Text)}. Use arrow keys">⠿</button></div>`}
  ${kids.length?`<ul class="sub">${kids.map(taskRow).join('')}</ul>`:''}${subFor==t.id?`<input class="text add" type="text" data-parent="${esc(t.id)}" placeholder="Add subtask" aria-label="Add subtask" autocomplete="off">`:''}</li>`}
 const adder=(id,label,at)=>`<input class="text add" type="text" id="add-${esc(id)}" data-add="${esc(JSON.stringify(at))}" placeholder="${esc(label)}" aria-label="${esc(label)}" autocomplete="off">`;
 function renderBlock(b){
  const r=log(cur),list=items(cur,b),n=ticks(cur,b),v=score(cur,b),on=unfolded(b),ts=blockTasks(cur,b),left=ts.filter(t=>!t.Done).length,old=cur<START;
- const why=skipped(cur,b)?'Not today':b=='dinner'&&r.plans?r.plans:optional(cur,b)?'Optional':'Open';
- const chip=v=='Open'?`<span class="chip vOpen">${esc(why)}${n?' · '+n+' done':''}</span>`:v==='2'?'<span class="chip v2">Nailed</span>':v==='1'?(cur==today?`<span class="chip">${n} of ${list.length}</span>`:'<span class="chip v1">Partial</span>'):v==='0'?'<span class="chip v0">Skipped</span>':'';
- let h=`<section class="block"><button class="head" data-fold="${b}" aria-expanded="${on}"><span>${B[b].name}</span><span>${left?`<span class="chip">${left} to do</span>`:''}${chip}</span></button>`;
+ const why=b=='dinner'&&r.plans?r.plans:optional(cur,b)||!skipped(cur,b)&&!list.length?'':skipped(cur,b)?'Not today':'Open';
+ const chip=v=='Open'&&!why?(n?`<span class="chip">${n} of ${list.length}</span>`:''):v=='Open'?`<span class="chip vOpen">${esc(why)}${n?' · '+n+' done':''}</span>`:v==='2'?'<span class="chip v2">Nailed</span>':v==='1'?(cur==today?`<span class="chip">${n} of ${list.length}</span>`:'<span class="chip v1">Partial</span>'):v==='0'?'<span class="chip v0">Skipped</span>':'';
+ let h=`<section class="block"><button class="head" data-fold="${b}" aria-expanded="${on}"><span>${esc(B[b].name)}</span><span>${left?`<span class="chip">${left} to do</span>`:''}${chip}</span></button>`;
  if(!on)return h+'</section>';
  h+='<div class="body">';
- if(b=='wakeup')h+=`<div class="lights"><span class="mute">Lights out</span>${seg('data-pick="lights"',LIGHTS.map((l,i)=>[l,LIGHT_TAGS[i],i==4?'Midnight or later':'By '+l]),r.lights)}</div>`;
- if(b=='winddown')h+=`<div class="rate">${RATINGS.map(k=>`<div><div class="mute">${cap(k)}</div>${seg(`data-pick="${k}"`,[['1','1',cap(k)+' low'],['2','2',cap(k)+' fine'],['3','3',cap(k)+' high']],r[k],v=>'v'+(v-1))}</div>`).join('')}</div>`
+ if(b==live(cur)[0])h+=`<div class="lights"><span class="mute">Lights out</span>${seg('data-pick="lights"',LIGHTS.map((l,i)=>[l,LIGHT_TAGS[i],i==4?'Midnight or later':'By '+l]),r.lights)}</div>`;
+ if(b==live(cur).at(-1))h+=`<div class="rate">${RATINGS.map(k=>`<div><div class="mute">${cap(k)}</div>${seg(`data-pick="${k}"`,[['1','1',cap(k)+' low'],['2','2',cap(k)+' fine'],['3','3',cap(k)+' high']],r[k],v=>'v'+(v-1))}</div>`).join('')}</div>`
   +habits().filter(h=>!h.Retired).map(h=>`<div class="duo"><span>${esc(h.Name)}</span>${cleanSeg(h,cur)}</div>`).join('');
- h+=list.map(i=>`<div class="row"><label><input type="checkbox" id="r-${i.id}" data-item="${i.id}" ${routine(cur)[i.id]=='1'?'checked':''}><em>${i.name}</em></label>${i.id=='night.plan'?'<button class="link" data-goto="Plan">Open Plan</button>':''}</div>`).join('');
+ h+=list.map(i=>`<div class="row"><label><input type="checkbox" id="r-${i.id}" data-item="${i.id}" ${routine(cur)[i.id]=='1'?'checked':''}><em>${esc(i.name)}</em></label>${i.id=='night.plan'?'<button class="link" data-goto="Plan">Open Plan</button>':''}${i.timer&&cur==today&&routine(cur)[i.id]!='1'?`<button class="start" data-sit="${i.id}" aria-label="Start ${esc(i.name)} timer">▶ Start</button>`:''}</div>`).join('');
  if(old)h+='<p class="mute">Logged before these habits started, so only the score was kept.</p>';
  h+=`<ul data-drop="${esc(JSON.stringify({block:b}))}">${ts.map(taskRow).join('')}</ul>`;
  const text=b=='morning'?r.deep:b=='dinner'?r.learn:'';if(text&&!tasks().some(t=>t.Done==cur&&t.Block==b))h+=`<p class="mute">${esc(text)}</p>`;
  if(B[b].add)h+=adder(b,B[b].add,{block:b,day:cur});
- if(!old&&b=='dinner')h+=r.plans||asking==cur?`<div class="mute" style="margin-top:12px">Evening plans</div><div class="pills">${PLANS.map(p=>`<button data-pick="plans" data-v="${p}" class="${r.plans==p?'on':''}" aria-pressed="${r.plans==p}">${p}</button>`).join('')}</div>${r.plans?`<input class="text" type="text" data-field="planNote" value="${esc(r.planNote)}" placeholder="Note (optional)" aria-label="Note about the evening" autocomplete="off">`:''}`:'<div class="foot"><button class="link" data-ask="1">Had plans tonight?</button></div>';
- else if(!old&&!optional(cur,b))h+=`<div class="foot"><button class="link" data-skip="${b}">${skipped(cur,b)?'Count this section after all':'Not today'}</button></div>`;
+ const n2=waiting().reduce((n,x)=>n+x[1].length,0),pull=B[b].add&&cur==today&&n2?`<button class="link" style="margin:0" data-pull="${b}">${picking==b?'Close':`Choose from Plan (${n2})`}</button>`:'';
+ if(pull&&picking==b)h+=`<div class="card" style="margin-top:6px">${waiting().map(([l,ts])=>`<div class="mute">${esc(l)}</div>${ts.map(t=>`<button class="pick" data-take="${esc(t.id)}">${esc(t.Text)}</button>`).join('')}`).join('')}</div>`;
+ if(!old&&b=='dinner')h+=r.plans||asking==cur?`<div class="mute" style="margin-top:12px">Evening plans</div><div class="pills">${PLANS.map(p=>`<button data-pick="plans" data-v="${p}" class="${r.plans==p?'on':''}" aria-pressed="${r.plans==p}">${p}</button>`).join('')}</div>${r.plans?`<input class="text" type="text" data-field="planNote" value="${esc(r.planNote)}" placeholder="Note (optional)" aria-label="Note about the evening" autocomplete="off">`:''}${pull?`<div class="foot">${pull}</div>`:''}`:`<div class="foot">${pull}<button class="link" data-ask="1">Had plans tonight?</button></div>`;
+ else if(!old&&!optional(cur,b)&&(list.length||skipped(cur,b)))h+=`<div class="foot">${pull}<button class="link" data-skip="${b}">${skipped(cur,b)?'Count this section after all':'Not today'}</button></div>`;
+ else if(pull)h+=`<div class="foot">${pull}</div>`;
  return h+'</div></section>'}
-const renderToday=()=>dateBar()+BK.map(renderBlock).join('');
+const renderToday=()=>dateBar()+live(cur).map(renderBlock).join('')+(cur==today?'<p style="text-align:center"><button class="link" data-goto="Routine">Edit routine</button></p>':'');
 
 // ---- Drawing: Plan
 function renderPlan(){
  const tom=plus(today,1),fold=(id,name,n,body,on=true)=>{const o=folds['plan'+id]??on;return `<section class="block"><button class="head" data-fold="${esc(id)}" data-plan="1" aria-expanded="${o}"><span>${esc(name)}</span><span class="chip">${n||''}</span></button>${o?`<div class="body">${body}</div>`:''}</section>`};
- const listBody=(l,i)=>`<ul data-drop="${esc(JSON.stringify({list:l}))}">${listTasks(l).map(taskRow).join('')}</ul>${adder('list'+i,'Add to '+l,{list:l})}`,left=l=>listTasks(l).filter(t=>!t.Done).length;
- const tomorrow=WORK.map(b=>`<div class="mute" style="margin-top:6px">${B[b].name}</div><ul data-drop="${esc(JSON.stringify({block:b,day:tom}))}">${blockTasks(tom,b).map(taskRow).join('')}</ul>${adder('tom-'+b,B[b].add,{block:b,day:tom})}`).join('');
- return fold('tom','Tomorrow, '+day(tom).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}),WORK.reduce((n,b)=>n+blockTasks(tom,b).filter(t=>!t.Done).length,0),tomorrow)
+ const listBody=(l,i)=>{const all=listTasks(l),done=all.filter(t=>t.Done),o=folds['done'+l];
+  return `<ul data-drop="${esc(JSON.stringify({list:l}))}">${all.filter(t=>!t.Done).map(taskRow).join('')}</ul>${adder('list'+i,'Add to '+l,{list:l})}`
+  +(done.length?`<div class="sunk"><div class="foot" style="margin:0"><button class="link" style="margin:0" data-fold="${esc(l)}" data-done-list="1" aria-expanded="${!!o}">${o?'Hide':'Show'} ${done.length} completed</button><button class="link" data-clear="${esc(l)}">Clear completed</button></div>${o?`<ul>${done.map(taskRow).join('')}</ul>`:''}</div>`:'')};
+ const left=l=>listTasks(l).filter(t=>!t.Done).length,openOn=d=>live(d).reduce((n,b)=>n+blockTasks(d,b).filter(t=>!t.Done).length,0);
+ const dayBody=(d,id)=>live(d).map(b=>{const ts=blockTasks(d,b);return ts.length||B[b].add?`<div class="mute" style="margin-top:6px">${B[b].name}</div><ul data-drop="${esc(JSON.stringify({block:b,day:d}))}">${ts.map(taskRow).join('')}</ul>${B[b].add?adder(id+'-'+b,B[b].add,{block:b,day:d}):''}`:''}).join('');
+ const title=(w,d)=>w+', '+day(d).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}),coming=tasks().filter(t=>!t.Parent&&!t.Done&&t.Day>tom).sort((a,b)=>a.Day<b.Day?-1:a.Day>b.Day?1:0);
+ return fold('today',title('Today',today),openOn(today),dayBody(today,'now'),false)+fold('tom',title('Tomorrow',tom),openOn(tom),dayBody(tom,'tom'))
+ +(coming.length?fold('coming','Upcoming',coming.length,`<ul>${coming.map(taskRow).join('')}</ul>`):'')
  +SOON.map((l,i)=>fold('soon'+i,l,left(l),listBody(l,'s'+i))).join('')
  +'<h2>Ongoing</h2>'+lists().map((l,i)=>fold('l-'+l,l,left(l),listBody(l,i),false)).join('')
- +'<input class="text add" type="text" id="newlist" data-newlist="1" placeholder="New list" aria-label="New list" autocomplete="off"><p class="mute">Tap a to-do to give it a day or move it to another list.</p>'}
+ +'<input class="text add" type="text" id="newlist" data-newlist="1" placeholder="New list" aria-label="New list" autocomplete="off"><p class="mute">Tap a to-do to give it a day or move it. Paste several lines into any box to add them all at once.</p>'}
+
+// ---- Drawing: Timer. Transition timers live on this device only; nothing about them is tracked.
+const STARTERS=[{id:'t1',name:'Leave the house',min:60},{id:'t2',name:'Lunch, back at work',min:60},{id:'t3',name:'Get to the gym',min:30},{id:'t4',name:'Start my evening',min:30}];
+let timers=load('lt_timers',null)||STARTERS,editTimer='';
+const saveTimers=()=>{try{localStorage.lt_timers=JSON.stringify(timers)}catch(e){}};
+const at=ms=>new Date(ms).toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});
+function renderTimer(){
+ const rows=timers.map(t=>editTimer==t.id?`<div class="block" style="padding:10px"><input class="text" type="text" id="tname" data-tname="${esc(t.id)}" value="${esc(t.name)}" aria-label="Timer name" autocomplete="off">
+  <div class="step" style="margin:10px 0"><button data-tstep="-5" aria-label="5 minutes less" ${t.min<=5?'disabled':''}>−5</button><b>${t.min} min</b><button data-tstep="5" aria-label="5 minutes more" ${t.min>=180?'disabled':''}>+5</button></div><div class="pills" style="margin:0"><button data-tdone="1">Done</button><button data-tdel="1">Delete</button></div></div>`
+  :`<div class="trip"><button class="name" data-tedit="${esc(t.id)}" aria-label="Edit ${esc(t.name)}, ${t.min} minutes">${esc(t.name)} <small>${t.min} min</small></button><button class="start" data-tgo="${esc(t.id)}" aria-label="Start ${esc(t.name)}">▶ Start</button></div>`).join('');
+ const sits=live(today).flatMap(b=>items(today,b).filter(i=>i.timer).map(i=>`<div class="trip"><span style="flex:1">${esc(plain(i.name))} <small>${esc(B[b].name)}, ${i.timer.min} min</small></span>${routine(today)[i.id]=='1'?'<span class="chip v2">Done</span>':''}<button class="start" data-sit="${i.id}" aria-label="Start ${esc(i.name)} timer">▶ Start</button></div>`)).join('');
+ return `<h2 style="margin-top:12px">Between activities</h2><div class="card" style="padding:4px 12px 12px">${rows}<input class="text add" type="text" id="newtimer" data-newtimer="1" placeholder="Add timer" aria-label="Add timer" autocomplete="off"></div>
+ <p class="mute">Chimes at halfway, with 5 minutes left, and when time's up. Tap a name to change it. Keep the app open with your phone where you can see it.</p>
+ ${sits?`<h2>Meditation</h2><div class="card" style="padding:4px 12px">${sits}</div>`:''}`}
 
 // ---- Drawing: Habits
 const habits=()=>Object.entries(store.habits).map(([id,h])=>({id,...h})).filter(h=>h.Name).sort((a,b)=>a.Order-b.Order);
@@ -283,13 +343,13 @@ function renderWeekly(){
  const tile=(big,name,sub)=>`<div class="tile"><span>${name}</span><b>${big}</b><span>${sub}</span></div>`;
  const tiles=tile(pct(hp),'Habits',vs(hp,hq,Math.round(hp)==Math.round(hq)?'same as last week':`${hp>hq?'▲':'▼'} ${Math.abs(Math.round(hp)-Math.round(hq))} from ${pct(hq)}`))
   +tile(clock(lo),'Average lights out',vs(lo,lp,'was '+clock(lp)))+tile(one(fe),'Wellbeing, out of 3',vs(fe,fp,'was '+one(fp)))+tile(done.length,'To-dos finished',before?'was '+before:'none the week before');
- const sign={2:'✓',1:'–',0:'✕',Open:'',"":''},say={2:'nailed',1:'partial',0:'skipped',Open:'open',"":'not logged'};
- const grid=`<div class="wk"><span></span>${now.map(d=>`<span class="mute">${wday(d,'narrow')}<br>${+d.slice(8)}</span>`).join('')}
- ${BK.map(b=>`<span class="n">${B[b].name}</span>`+now.map(d=>{const v=score(d,b);return `<i class="${v===''?'':'v'+esc(v)}" role="img" aria-label="${B[b].name}, ${wday(d,'long')}: ${say[v]}">${sign[v]}</i>`}).join('')).join('')}<div class="gap"></div>
+ const shown=BK.filter(b=>now.some(d=>exists(d,b))),sign={2:'✓',1:'–',0:'✕',Open:'',"":''},say={2:'nailed',1:'partial',0:'skipped',Open:'open',"":'not logged'};
+ const grid=`<div class="wk"${detail=='1'?' style="grid-template-columns:minmax(0,118px) repeat(7,1fr)"':''}><span></span>${now.map(d=>`<span class="mute">${wday(d,'narrow')}<br>${+d.slice(8)}</span>`).join('')}
+ ${detail=='1'?shown.map(b=>`<span class="n sec">${esc(B[b].name)}</span>`+unique(B[b].items).filter(i=>now.some(d=>has(d,b,i.id))).map(i=>`<span class="n">${esc(plain(i.name))}</span>`+now.map(d=>{const v=routine(d)[i.id],q=!has(d,b,i.id)?'Open':v=='1'?2:d>=today||!used(d)?'':open(d,b)?'Open':0;return `<i class="${q===''?'':'v'+q}" role="img" aria-label="${wday(d,'long')}: ${q===2?'done':q===0?'not done':q?'did not apply':'not logged'}">${q===2?'✓':q===0?'✕':''}</i>`}).join('')).join('')).join(''):shown.map(b=>`<span class="n">${esc(B[b].name)}</span>`+now.map(d=>{const v=score(d,b);return `<i class="${v===''?'':'v'+esc(v)}" role="img" aria-label="${B[b].name}, ${wday(d,'long')}: ${say[v]}">${sign[v]}</i>`}).join('')).join('')}<div class="gap"></div>
  ${habits().filter(h=>!h.Retired).map(h=>`<span class="n">${esc(h.Name)}</span>`+now.map(d=>{const v=clean(h.id)(d);return `<i class="${v==null?'':'v'+(v?2:0)}" role="img" aria-label="${wday(d,'long')}: ${v==null?'not logged':v?'clean':'slipped'}">${v==null?'':v?'✓':'✕'}</i>`}).join('')).join('')}
  <span class="n">Lights out</span>${now.map(d=>{const v=lights(d),q=v==null?'':v<2?2:v==2?1:0;return `<i class="${q===''?'':'v'+q}" role="img" title="${log(d).lights||''}" aria-label="${wday(d,'long')}: ${v==null?'not logged':log(d).lights}">${sign[q]}</i>`}).join('')}<span class="n">Wellbeing</span>${now.map(d=>`<span class="t">${felt(d)?one(felt(d)):'·'}</span>`).join('')}</div>`;
  const blocks=BK.map(b=>[B[b].name,...two(d=>num(d,b))]).filter(x=>x[1]!=null),lines=[];
- const bars=blocks.map(([n,a,p])=>`<div class="cmp"><span>${n}</span><i class="${p==null?'nop':''}" style="--w:${a*50}%;--p:calc(${(p||0)*50}% - 1px)"></i><span>${pct(a*50)}${p==null?'':` <span class="mute">was ${pct(p*50)}</span>`}</span></div>`).join('');
+ const bars=blocks.map(([n,a,p])=>`<div class="cmp"><span>${esc(n)}</span><i class="${p==null?'nop':''}" style="--w:${a*50}%;--p:calc(${(p||0)*50}% - 1px)"></i><span>${pct(a*50)}${p==null?'':` <span class="mute">was ${pct(p*50)}</span>`}</span></div>`).join('');
  const rank=[...blocks].sort((a,b)=>a[1]-b[1]);
  if(rank.length>1&&rank[0][1]<rank.at(-1)[1])lines.push(`Strongest section: ${rank.at(-1)[0]}. Weakest: ${rank[0][0]}.`);
  const m=last(30),early=m.filter(d=>lights(d)!=null&&lights(d)<2&&habitPct(d)!=null),late=m.filter(d=>lights(d)>1&&habitPct(d)!=null);
@@ -299,72 +359,149 @@ function renderWeekly(){
  if(waiting.length)lines.push(`${count(waiting.length,'to-do')} carried over. Oldest: ${waiting[0].Text}, from ${short(waiting[0].Day)}.`);
  const notes=[...now].reverse().filter(d=>log(d).deep||log(d).learn).map(d=>[d,log(d).deep,log(d).learn]);
  summary=['Review my last 7 days and suggest one change.',`Days logged: ${logged}/7`,`Habits ${pct(hp)} (week before ${pct(hq)}), lights out ${clock(lo)} (${clock(lp)}), wellbeing ${one(fe)}/3 (${one(fp)}), to-dos finished ${done.length} (${before})`,
-  ...now.map(d=>`${wday(d)} ${short(d)}: ${BK.map(b=>B[b].name+' '+say[score(d,b)]).join(', ')}; lights out ${log(d).lights||'not logged'}`),...habits().filter(h=>!h.Retired).map(h=>`${h.Name}: ${now.filter(d=>clean(h.id)(d)).length} clean of 7`),...lines,...notes.map(([d,a,b])=>`${short(d)}: ${[a&&'Deep work: '+a,b&&'Advancing: '+b].filter(Boolean).join('. ')}`)].join('\n');
- return `<div class="bar"><h2 style="margin:8px 0">Last 7 days</h2><span class="mute">${logged} of 7 logged</span></div><div class="tiles">${tiles}</div><h2>Day by day</h2><div class="card">${grid}</div>
+  ...now.map(d=>`${wday(d)} ${short(d)}: ${live(d).map(b=>B[b].name+' '+say[score(d,b)]).join(', ')}; lights out ${log(d).lights||'not logged'}`),...habits().filter(h=>!h.Retired).map(h=>`${h.Name}: ${now.filter(d=>clean(h.id)(d)).length} clean of 7`),...lines,...notes.map(([d,a,b])=>`${short(d)}: ${[a&&'Deep work: '+a,b&&'Advancing: '+b].filter(Boolean).join('. ')}`)].join('\n');
+ return `<div class="bar"><h2 style="margin:8px 0">Last 7 days</h2><span class="mute">${logged} of 7 logged</span></div><div class="tiles">${tiles}</div><div class="bar" style="margin-top:20px"><h2 style="margin:0">Day by day</h2><div style="width:190px">${seg('data-detail="1"',[['0','Sections'],['1','Habits']],detail)}</div></div><div class="card">${grid}</div>
  ${bars?`<h2>By section</h2><div class="card">${bars}${blocks.some(x=>x[2]!=null)?'<p class="mute" style="margin:6px 0 0">The line marks the week before.</p>':''}</div>`:''}
  ${lines.length?`<h2>What stands out</h2><div class="card"><ul class="done-list">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
  ${notes.length?`<h2>What you moved forward</h2><div class="card"><ul class="done-list">${notes.map(([d,a,b])=>`<li><span class="mute">${wday(d)}, ${short(d)}</span>${a?'<br>'+esc(a):''}${b?'<br>'+esc(b):''}</li>`).join('')}</ul></div>`:''}
  <p><button data-copy="1">Copy summary for Claude</button></p>`}
 
 // ---- Drawing: Trends
+const scope=()=>{const all=[...Object.keys(store.log),...Object.keys(store.routine),...Object.keys(store.days)];return all.some(d=>d>=DEFAULT.from)?DEFAULT.from:''}; // practice days drop out once the official start has data
+function everyHabit(){const m={};BK.forEach(b=>B[b].items.forEach(i=>(m[i.id]=m[i.id]||[]).push({...i,b})));return Object.entries(m).map(([id,p])=>{p.sort((a,b)=>a.since<b.since?-1:1);return {id,name:p.at(-1).name,places:p}}).sort((a,b)=>B[a.places.at(-1).b].until-B[b.places.at(-1).b].until)}
+const changes=()=>[...new Set(BK.flatMap(b=>[B[b].since,B[b].end&&plus(B[b].end,1),...B[b].items.flatMap(i=>[i.since,i.until&&plus(i.until,1)])]))].filter(d=>d&&d>START&&d<=today).sort();
+const ENOUGH=10; // rated weekdays needed with and without a habit. The Insights tab uses the same rules
+function links(k){
+ const yes=v=>v==='1'?1:v==='0'?0:null,closed=d=>d>=START&&used(d)&&live(d).every(b=>score(d,b)!==''),rate=d=>k=='wb'?(felt(d)==null?null:Math.round(felt(d)*10)/10):+log(d)[k]||null;
+ const list=[...everyHabit().map(h=>({name:plain(h.name),sec:B[h.places.at(-1).b].name,next:d=>B[(h.places.find(p=>d>=p.since&&(!p.until||d<=p.until))||h.places.at(-1)).b].until>18,did:d=>closed(d)?yes(routine(d)[h.id]):null})),
+  ...habits().map(h=>({name:h.Name,sec:'Daily habit',next:()=>false,did:d=>yes((store.days[d]||{})[h.id])})),{name:'Lights out by 10:30',sec:'Sleep',next:()=>false,did:d=>lights(d)==null?null:lights(d)<2?1:0}];
+ const dates=[...new Set([...Object.keys(store.log),...Object.keys(store.routine),...Object.keys(store.days)])].filter(d=>d>=scope());
+ return list.map(h=>{const on=[],off=[];dates.forEach(d=>{const v=h.did(d);if(v==null)return;const f=h.next(d)?plus(d,1):d;if(weekend(f)||felt(f)==null)return;const r=rate(f);if(r!=null)(v?on:off).push(r)});
+  const ready=on.length>=ENOUGH&&off.length>=ENOUGH,gap=ready?avg(on)-avg(off):null,sp=x=>{const m=avg(x);return x.reduce((s,v)=>s+(v-m)**2,0)/(x.length-1)/x.length};
+  return {...h,next:h.next(today),on,off,ready,gap,t:ready?Math.abs(gap)/Math.sqrt(sp(on)+sp(off)||1e-9):0}})}
+function renderLinks(){
+ const all=links(feel),ready=all.filter(x=>x.ready).sort((a,b)=>b.gap-a.gap),rated=Object.keys(store.log).filter(d=>!weekend(d)&&felt(d)!=null&&d>=scope()).length,word=feel=='wb'?'wellbeing':feel;
+ if(!ready.length)return `<p class="mute">This will compare your focus, mood and energy on days with and without each habit. It needs at least ${ENOUGH} rated weekdays of each kind, and you have ${rated} rated so far. Rating every night is what makes it work.</p>`;
+ return seg('data-feel="1"',[['wb','Overall'],...RATINGS.map(k=>[k,cap(k)])],feel)+`<table><tr><th style="text-align:left">Habit</th><th>With</th><th>Without</th><th>Gap</th></tr>${ready.map(x=>`<tr><td>${esc(x.name)} <small>${esc(x.sec)}${x.next?', next day':''}</small>${x.t<2?'':`<br><b style="font-size:14px">${x.t<3?'Possible':'Likely'} link</b>`}</td><td>${x.on.length?avg(x.on).toFixed(1):'–'}</td><td>${avg(x.off).toFixed(1)}</td><td><b>${Math.abs(x.gap)<.05?'':x.gap>0?'+':'−'}${Math.abs(x.gap).toFixed(1)}</b></td></tr>`).join('')}</table>
+ <p class="mute">Average ${word} out of 3, weekdays only, all time. No label means the gap could easily be chance. Even a likely link isn't proof: good days also make habits easier.${all.length>ready.length?` ${count(all.length-ready.length,'habit')} still need${all.length-ready.length==1?'s':''} more days.`:''}</p>`}
 function renderTrends(){
- const days=last(range),size=range>30?7:1,month=last(30),n=days.filter(used).length;
+ const from=scope(),days=last(range),size=range>30?7:1,month=last(30),n=days.filter(d=>d>=from&&used(d)).length;
+ const mean=(ds,f)=>avg(ds.filter(d=>d>=from).map(f).filter(v=>v!=null&&!isNaN(v)));
  const top=`<div style="margin-top:12px">${seg('data-range="1"',[['30','30 days'],['91','3 months'],['364','1 year']],String(range))}</div>`;
- if(!n&&!days.some(d=>lights(d)!=null))return top+'<p>Nothing logged in this period yet.</p>';
+ if(!n&&!days.some(d=>d>=from&&lights(d)!=null))return top+'<p>Nothing logged in this period yet.</p>';
  const groups=[];for(let i=0;i<days.length;i+=size)groups.push(days.slice(i,i+size));
  const x=i=>30+i*(264/(groups.length-1)),line=(f,y,c)=>{let gap=true,d='',dots='';groups.forEach((g,i)=>{const v=mean(g,f);if(v==null){gap=true;return}d+=(gap?'M':'L')+x(i).toFixed(1)+' '+y(v).toFixed(1);dots+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2" fill="${c}"><title>${short(g[0])}: ${v.toFixed(1)}</title></circle>`;gap=false});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`+dots};
  const chart=(label,ys,body)=>`<svg viewBox="0 0 300 122" width="100%" fill="currentColor" font-size="8" role="img" aria-label="${label}">${ys.map(([y,t])=>`<path d="M30 ${y}H296" stroke="var(--line)"/><text x="0" y="${y+3}">${t}</text>`).join('')}${body}<text x="30" y="120">${short(days[0])}</text><text x="296" y="120" text-anchor="end">Today</text></svg>`;
- const y=i=>10+i*23,l=days.map(lights).filter(v=>v!=null),s=streaks(d=>{const v=lights(d);return v==null?null:v<2});
+ const turned=changes().filter(d=>d>days[0]&&d>from),marks=turned.map(d=>`<path d="M${x(groups.findIndex(g=>g.at(-1)>=d)).toFixed(1)} 8V104" stroke="currentColor" stroke-dasharray="2 3" opacity=".55"><title>Routine changed ${short(d)}</title></path>`).join('');
+ const y=i=>10+i*23,l=days.filter(d=>d>=from).map(lights).filter(v=>v!=null),s=streaks(d=>{const v=lights(d);return v==null?null:v<2});
  const dots=groups.map((g,i)=>{const v=mean(g,lights);return v==null?'':`<path d="M${x(i).toFixed(1)} 10V${y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1.5"/><circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.4" fill="var(--c${v<=1?2:v<=2?1:0})"><title>${short(g[0])}: ${clock(v)}</title></circle>`}).join('');
  const bed=l.length?`<div class="stats"><div><b>${clock(avg(l))}</b><span class="mute">average</span></div><div><b>${Math.round(l.filter(v=>v<2).length/l.length*100)}%</b><span class="mute">by 10:30</span></div><div><b>${s.now}</b><span class="mute">night streak</span></div><div><b>${s.best}</b><span class="mute">best streak</span></div></div>${chart('Lights out by night',LIGHT_TAGS.map((t,i)=>[y(i),t]),`<rect x="30" y="4" width="266" height="29" fill="var(--c2)" opacity=".13"/>${dots}`)}<p class="mute">Each dot is ${size>1?'a week\'s average':'a night'}. The shaded band is your 10:30 target.</p>`:'<p class="mute">Pick a time in Wake-up and your nights appear here.</p>';
  const bar=(name,v,text,sub)=>`<div class="meter ${sub||''}"><span>${name}</span><i style="--w:${Math.round(v*100)}%"></i><span>${text}</span></div>`;
- const tracked=days.filter(d=>d>=START&&d<today&&used(d)),sections=BK.map(b=>{const v=mean(days,d=>num(d,b));if(v==null)return '';
-  return bar(`<b>${B[b].name}</b>`,v/2,pct(v*50))+B[b].items.map(i=>{const t=tracked.filter(d=>items(d,b).includes(i)&&(!open(d,b)||routine(d)[i.id]=='1')),k=t.filter(d=>routine(d)[i.id]=='1').length;return t.length?bar(i.name.replace(/ \(.*\)/,''),k/t.length,k+' of '+t.length,'sub'):''}).join('')}).join('');
+ const tracked=days.filter(d=>d>=START&&d>=from&&d<today&&used(d)),sections=BK.map(b=>{const v=mean(days,d=>num(d,b));if(v==null)return '';
+  return bar(`<b>${esc(B[b].name)}</b>`,v/2,pct(v*50))+unique(B[b].items).map(i=>{const t=tracked.filter(d=>has(d,b,i.id)&&(!open(d,b)||routine(d)[i.id]=='1')),k=t.filter(d=>routine(d)[i.id]=='1').length;return t.length?bar(esc(plain(i.name))+(B[b].items.some(x=>x.id==i.id&&(!x.until||x.until>=today))?'':' <small>(past)</small>'),k/t.length,k+' of '+t.length,'sub'):''}).join('')}).join('');
  const kinds={};tracked.forEach(d=>{const k=log(d).plans||'No plans';(kinds[k]=kinds[k]||[]).push(d)});
  const enough=Object.entries(kinds).filter(k=>k[1].length>2),rows=enough.sort((a,b)=>b[1].length-a[1].length).map(([k,ds])=>{const next=ds.map(d=>plus(d,1));return `<tr><td>${esc(k)} <small>${ds.length}</small></td><td>${clock(mean(next,lights))}</td><td>${one(mean(next,felt))}</td><td>${pct(mean(next,habitPct))}</td></tr>`}).join('');
  return top+(n<7?`<p class="mute">${count(n,'day')} logged in this period. Patterns get useful after a week or two.</p>`:'')
- +`<h2>Habits and wellbeing</h2><p><b style="color:var(--c2)">● Habit %</b> &nbsp; <b style="color:var(--c1)">● Wellbeing, 1 to 3</b>${size>1?'<br><span class="mute">Weekly averages</span>':''}</p>${chart('Habit percent and wellbeing over time',[[8,'100%'],[56,'50%'],[104,'0%']],line(habitPct,v=>104-v*.96,'var(--c2)')+line(felt,v=>104-(v-1)*48,'var(--c1)'))}
+ +`<h2>Habits and wellbeing</h2><p><b style="color:var(--c2)">● Habit %</b> &nbsp; <b style="color:var(--c1)">● Wellbeing, 1 to 3</b>${size>1?'<br><span class="mute">Weekly averages</span>':''}</p>${chart('Habit percent and wellbeing over time',[[8,'100%'],[56,'50%'],[104,'0%']],marks+line(habitPct,v=>104-v*.96,'var(--c2)')+line(felt,v=>104-(v-1)*48,'var(--c1)'))}${turned.length?'<p class="mute">Dotted lines mark changes to your routine.</p>':''}
  <h2>Lights out</h2>${bed}
  <h2>Sections and their habits</h2>${sections||'<p class="mute">Fills in as sections are scored.</p>'}
+ <h2>Habits and how you feel</h2>${renderLinks()}
  <h2>What evenings lead to</h2>${enough.length>1?`<table><tr><th style="text-align:left">Evening</th><th>Lights out</th><th>Next day felt</th><th>Next day habits</th></tr>${rows}</table><p class="mute">Shown once a kind of evening has happened three times.</p>`:'<p class="mute">Once you have logged at least three evenings with plans and three without, this compares your bedtime, mood and habits after each kind.</p>'}
- <h2>Last 30 days</h2><div class="grid" role="img" aria-label="Section scores for the last 30 days">${BK.map(b=>`<span>${B[b].name}</span>`+month.map(d=>{const v=score(d,b);return `<i class="${v===''?'':'v'+esc(v)}" title="${short(d)}"></i>`}).join('')).join('')}</div><p class="mute">Green nailed, amber partial, red skipped, striped open, grey not logged. To fix a day, go to Today and tap the date.</p>`}
-const renderSettings=()=>conn?`<h2>Sync</h2><p>This device is connected to your sheet.</p>${synced?`<p class="mute">Last synced at ${synced}</p>`:''}<div class="pills"><button data-sync="1">Sync now</button>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open the Sheet</a>`:''}<button data-forget="1">Disconnect or change key</button></div><p class="mute">Entries stay on this device, including any not synced yet.</p>`
+ <h2>Last 30 days</h2><div class="grid" role="img" aria-label="Section scores for the last 30 days">${BK.filter(b=>month.some(d=>exists(d,b))).map(b=>`<span>${esc(B[b].name)}</span>`+month.map(d=>{const v=score(d,b);return `<i class="${v===''?'':'v'+esc(v)}" title="${short(d)}"></i>`}).join('')).join('')}</div><p class="mute">Green nailed, amber partial, red skipped, striped open, grey not logged. To fix a day, go to Today and tap the date.</p>`}
+const renderSettings=()=>conn?`<h2>Sync</h2><p>This device is connected to your sheet.</p>${synced?`<p class="mute">Last synced at ${synced}</p>`:''}<div class="pills"><button data-sync="1">Sync now</button>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open the Sheet</a>`:''}<button data-goto="Routine">Edit routine</button><button data-forget="1">Disconnect or change key</button></div><p class="mute">Entries stay on this device, including any not synced yet.</p>`
  :`<h2>Connect to your sheet</h2><p>Enter these once on each device. They stay in this browser and are only sent to Google.</p><p><input class="text" type="text" id="url" placeholder="Web app URL" aria-label="Web app URL" autocomplete="off"></p><p><input class="text" type="password" id="key" placeholder="Private key" aria-label="Private key" autocomplete="off"></p><button data-connect="1">Connect</button><p id="msg" role="status"></p>`;
+// ---- Editing the routine. A change starts on a date (eff). What came before keeps its own dates, so earlier
+// days are always scored by the routine in use then.
+const hour=h=>h>=24?'End of day':(Math.floor(h)+11)%12+1+(h%1?':30':'')+(h<12?' am':' pm');
+const TIMES=[...Array(38)].map((_,i)=>5+i/2).concat(29);
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const nowIn=b=>B[b].items.filter(i=>eff>=i.since&&(!i.until||eff<=i.until));
+function renderRoutine(){
+ const tom=plus(today,1),when=eff==today?'0':eff==tom?'1':'2',date=wday(eff)+' '+short(eff),secs=BK.filter(b=>exists(eff,b));
+ const tag=(a,z)=>[a>today?'starts '+short(a):'',z&&z>=today?'ends '+short(z):''].filter(Boolean).join(', ');
+ const pickList=(k,list,on,label)=>`<select ${k} aria-label="${label}">${list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(on)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+ const itemRow=(i,b,n,all)=>editItem==i.pid?`<li><div class="block" style="padding:10px;margin:6px 0"><input class="text" type="text" id="iname" data-iname="${i.id}" value="${esc(i.name)}" aria-label="Habit name" autocomplete="off">
+  <div class="pairs"><span class="mute">Section</span>${pickList('data-iset="Sec"',secs.map(k=>[k,B[k].name]),b,'Section')}<span class="mute">Days</span>${pickList('data-iset="Days"',['Every day','Weekdays','Weekends'].map(x=>[x,x]),i.days,'Days')}<span class="mute">Meditation timer</span>${pickList('data-iset="Timer"',[['','None'],['5/0','5 min'],['10/5','10 min'],['15/5','15 min'],['20/5','20 min']],i.timer?i.timer.min+'/'+i.timer.bell:'','Meditation timer')}</div>
+  <div class="pills" style="margin-bottom:0"><button data-iact="done">Done</button><button data-iact="up" ${n?'':'disabled'} aria-label="Move up">↑</button><button data-iact="down" ${n<all.length-1?'':'disabled'} aria-label="Move down">↓</button><button data-iact="end">End habit</button></div></div></li>`
+  :`<li><button class="name line" data-iedit="${esc(i.pid)}">${esc(i.name)}${[i.days=='Every day'?'':i.days.toLowerCase(),i.timer?i.timer.min+' min timer':'',tag(i.since,i.until)].filter(Boolean).map(x=>` <small>${x}</small>`).join('')}</button></li>`;
+ const cards=secs.map(b=>{const l=nowIn(b),x=B[b];return `<section class="block"><button class="head" data-sedit="${b}" aria-expanded="${editSec==b}"><span>${esc(x.name)}</span><span class="chip">${[x.until>=24?'to end of day':'until '+hour(x.until),tag(x.since,x.end)].filter(Boolean).join(', ')}</span></button><div class="body">
+  ${editSec==b?`<div class="block" style="padding:10px;margin:0 0 8px"><input class="text" type="text" id="sname" data-sname="${b}" value="${esc(x.name)}" aria-label="Section name" autocomplete="off"><div class="pairs"><span class="mute">Ends at</span>${pickList('data-sset="Until"',TIMES.map(t=>[t,hour(t)]),x.until,'Ends at')}<span class="mute">To-do box</span>${pickList('data-sset="Add"',[[x.add||'Add to-do','Yes'],['','No']],x.add,'To-do box')}</div><div class="pills" style="margin-bottom:0"><button data-sact="done">Done</button><button data-sact="end">End section</button></div></div>`:''}
+  <ul>${l.map((i,n)=>itemRow(i,b,n,l)).join('')}</ul><input class="text add" type="text" id="new-${b}" data-newitem="${b}" placeholder="Add habit" aria-label="Add habit to ${esc(x.name)}" autocomplete="off"></div></section>`}).join('');
+ const gone=everyHabit().filter(h=>!secs.some(b=>nowIn(b).some(i=>i.id==h.id))).map(h=>[h,h.places.at(-1)]);
+ return `<h2>Edit routine</h2><p class="mute" style="margin-top:0">Past days keep the routine you had then. Rename a habit if it's the same one reworded. If it's really a different habit, end it and add a new one.</p>
+ <div class="mute">Changes start</div><div class="pills"><button data-eff="${today}" class="${when=='0'?'on':''}" aria-pressed="${when=='0'}">Today</button><button data-eff="${tom}" class="${when=='1'?'on':''}" aria-pressed="${when=='1'}">Tomorrow</button><label class="btn day ${when=='2'?'on':''}">${when=='2'?date:'Pick a day'}<input type="date" id="effdate" min="${today}" value="${eff}" aria-label="Pick a day"></label></div>
+ ${cards}<input class="text add" type="text" id="newsec" data-newsec="1" placeholder="Add section" aria-label="Add section" autocomplete="off" style="margin-top:12px">
+ ${gone.length?'<h2>Not in the routine '+(eff==today?'now':'on '+short(eff))+'</h2>'+gone.map(([h,p])=>`<div class="bar"><span>${esc(h.name)} <span class="mute">${p.since>eff?'starts '+short(p.since):'until '+short(p.until)}</span></span>${p.since>eff?'':`<button data-iback="${h.id}">Bring back</button>`}</div>`).join(''):''}`}
+const placed=h=>Object.entries(store.items).filter(([,x])=>x.Habit==h&&!x.Deleted);
+function amend(pid,to){ // a change to where or when a habit applies: edit it if it starts with this change, otherwise end it and start a new entry
+ const p=store.items[pid];if((p.Started||START)>=eff){for(const k in to)put('items',pid,k,to[k]);return pid}
+ const id=newId('p'),was=p.Ended||'',copy={...p,...to,Started:eff,Ended:was};put('items',pid,'Ended',plus(eff,-1));
+ for(const k in copy)if(copy[k])put('items',id,k,copy[k]);return id}
+const lastOrder=b=>Math.max(0,...B[b].items.map(i=>+store.items[i.pid].Order||0))+1;
+function routineTap(d,t){
+ if(d.eff){eff=d.eff;editItem=editSec=''}
+ else if(d.iedit){editItem=d.iedit;editSec=''}
+ else if(d.sedit){editSec=editSec==d.sedit?'':d.sedit;editItem=''}
+ else if(d.iact=='done')editItem='';
+ else if(d.iact=='up'||d.iact=='down'){const b=store.items[editItem].Sec,l=nowIn(b),n=l.findIndex(i=>i.pid==editItem),o=l[n+(d.iact=='up'?-1:1)];if(o){const x=store.items[editItem].Order,y=store.items[o.pid].Order;put('items',editItem,'Order',y);put('items',o.pid,'Order',x)}}
+ else if(d.iact=='end'){const id=editItem,p=store.items[id],was=p.Ended||'';editItem='';
+  if((p.Started||START)>=eff){put('items',id,'Deleted','1');toast('Habit removed',()=>put('items',id,'Deleted',''))}
+  else{put('items',id,'Ended',plus(eff,-1));toast('Habit ended, history kept',()=>put('items',id,'Ended',was))}}
+ else if(d.iback){const[id,p]=placed(d.iback).sort((a,b)=>a[1].Started<b[1].Started?-1:1).at(-1),b=B[p.Sec]&&exists(eff,p.Sec)?p.Sec:live(eff)[0];
+  if(p.Ended==plus(eff,-1)&&b==p.Sec)put('items',id,'Ended','');else{const n=newId('p'),o=lastOrder(b);for(const[k,v]of Object.entries({...p,Sec:b,Started:eff,Ended:'',Order:o}))if(v)put('items',n,k,v)}}
+ else if(d.sact=='done')editSec='';
+ else if(d.sact=='end'){const b=editSec,x=store.sections[b],was=x.Ended||'';
+  if(B[b].items.some(i=>!i.until||i.until>=eff)){toast('End or move its habits first');return}
+  if(live(eff).length<2){toast('Keep at least one section');return}
+  editSec='';if((x.Started||START)>=eff){put('sections',b,'Deleted','1');toast('Section removed',()=>put('sections',b,'Deleted',''))}
+  else{put('sections',b,'Ended',plus(eff,-1));toast('Section ended, history kept',()=>put('sections',b,'Ended',was))}}}
 function render(){
  const focus=document.activeElement.id;
  document.querySelectorAll('[data-view]').forEach(b=>b.className=b.dataset.view==view?'on':'');
- $('#app').innerHTML={Today:renderToday,Plan:renderPlan,Habits:renderHabits,Weekly:renderWeekly,Trends:renderTrends,Settings:renderSettings}[view]();
+ $('#app').innerHTML={Today:renderToday,Plan:renderPlan,Timer:renderTimer,Habits:renderHabits,Weekly:renderWeekly,Trends:renderTrends,Settings:renderSettings,Routine:renderRoutine}[view]();
  if(focus)document.getElementById(focus)?.focus()}
 let toastTimer,undo;
-function toast(text,fn){undo=fn;$('#toast span').textContent=text;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,7000)}
+function toast(text,fn){undo=fn;$('#toast span').textContent=text;$('#toast button').hidden=!fn;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,7000)}
 $('#toast button').onclick=()=>{undo();$('#toast').hidden=true;render()};
 
 // ---- Taps and typing
-function go(v){view=v;cur=today;editing=subFor=null;asking='';manage=false;render();scrollTo(0,0)} // every tab opens on today
+function go(v){view=v;eff=today;editItem=editSec=editTimer='';cur=today;editing=subFor=null;asking=picking='';manage=false;render();scrollTo(0,0)} // every tab opens on today
 document.querySelector('nav').onclick=e=>{if(e.target.dataset.view)go(e.target.dataset.view)};
 $('#status').onclick=()=>go('Settings');
 function moveTo(id,to){const was={Day:store.tasks[id].Day||'',List:store.tasks[id].List||'',Block:store.tasks[id].Block||''};for(const k in to)put('tasks',id,k,to[k]);editing=null;return ()=>{for(const k in was)put('tasks',id,k,was[k])}}
 $('#app').onclick=async e=>{
- if(e.target.id=='pick'){try{e.target.showPicker()}catch(x){}return}
+ if(e.target.type=='date'){try{e.target.showPicker()}catch(x){}return}
  const box=e.target.closest('.tick')?.querySelector('input');if(box&&e.target!=box){box.click();return}
  const t=e.target.closest('button,input[type=checkbox]');if(!t)return;
  const d=t.dataset,id=t.closest('[data-task]')?.dataset.task,task=store.tasks[id];
  if(d.grip)return;
+ if(d.tgo){startTrip(timers.find(x=>x.id==d.tgo));return}
+ if(d.tedit)editTimer=d.tedit;
+ if(d.tdone)editTimer='';
+ if(d.tstep){const x=timers.find(x=>x.id==editTimer);x.min=Math.max(5,Math.min(180,x.min+ +d.tstep));saveTimers()}
+ if(d.tdel){const was=timers;timers=timers.filter(x=>x.id!=editTimer);editTimer='';saveTimers();toast('Timer deleted',()=>{timers=was;saveTimers()})}
+ if(view=='Routine'&&!d.goto){routineTap(d,t);render();return}
  if(d.item)put('routine',cur,d.item,t.checked?'1':'0');
  else if(d.done){const on=view=='Today'?cur:today;put('tasks',d.done,'Done',t.checked?on:'');noteDone(on)}
- else if(d.fold)folds[(d.plan?'plan':cur)+d.fold]=t.getAttribute('aria-expanded')!='true';
+ else if(d.pull)picking=picking==d.pull?'':d.pull;
+ else if(d.take){const b=t.closest('.block').querySelector('[data-fold]').dataset.fold;toast('Added to '+B[b].name,moveTo(d.take,{Day:today,Block:b}));if(!waiting().length)picking=''}
+ else if(d.clear){const gone=listTasks(d.clear).filter(t=>t.Done);gone.forEach(t=>put('tasks',t.id,'Day',t.Done));toast(count(gone.length,'item')+' cleared, kept in the Sheet',()=>gone.forEach(t=>put('tasks',t.id,'Day','')))}
+ else if(d.fold)folds[(d.doneList?'done':d.plan?'plan':cur)+d.fold]=t.getAttribute('aria-expanded')!='true';
  else if(d.skip)put('routine',cur,'mark.'+d.skip,skipped(cur,d.skip)?'':'Open');
  else if(d.ask)asking=cur;
+ else if(d.sit){openSit(d.sit);return}
  else if(d.goto){go(d.goto);return}
  else if(d.pick){const off=log(cur)[d.pick]==d.v;put('log',cur,d.pick,off?'':d.v);if(off&&d.pick=='plans')put('log',cur,'planNote','')}
  else if(d.today)cur=today;
  else if(d.range)range=+d.v;
+ else if(d.feel)feel=d.v;
+ else if(d.detail)detail=d.v;
  else if(d.cycle){const v=(store.days[d.on]||{})[d.cycle]??'';put('days',d.on,d.cycle,v===''?'1':v=='1'?'0':'')}
  else if(d.step)cur=plus(cur,+d.step);
  else if(d.act=='edit'){editing=id;subFor=null;render();$('#edit').focus();return}
  else if(d.act=='ok')editing=subFor=null;
  else if(d.act=='sub'){editing=null;subFor=id;render();$('[data-parent]').focus();return}
- else if(d.when){const w=d.when,to=w=='Today'||w=='Tomorrow'?{Day:w=='Today'?today:plus(today,1),Block:task.Block||'afternoon'}:{Day:'',List:w};toast('Moved to '+w.toLowerCase(),moveTo(id,to));if(to.Day)editing=id}
+ else if(d.when){const w=d.when,to=w=='Today'||w=='Tomorrow'?{Day:w=='Today'?today:plus(today,1),Block:task.Block||work(today)[0]}:{Day:'',List:w};toast('Moved to '+w.toLowerCase(),moveTo(id,to));if(to.Day)editing=id}
  else if(d.section)put('tasks',id,'Block',d.v);
  else if(d.act=='del'){put('tasks',id,'Deleted','1');editing=null;const on=task.Done||cur;noteDone(on,[task.Text]);toast('To-do deleted',()=>{put('tasks',id,'Deleted','');noteDone(on)})}
  else if(d.habit){const v=(store.days[cur]||{})[d.habit]??'';put('days',cur,d.habit,v==d.v?'':d.v)}
@@ -384,23 +521,39 @@ $('#app').oninput=e=>{ // saved as you type
  const d=e.target.dataset,v=e.target.value.trim();
  if(e.target.id=='edit'){const id=e.target.closest('[data-task]').dataset.task,was=store.tasks[id].Text;if(v){put('tasks',id,'Text',v);if(store.tasks[id].Done)noteDone(store.tasks[id].Done,[was])}}
  else if(d.rename){if(v)put('habits',d.rename,'Name',v)}
+ else if(d.iname){if(v)placed(d.iname).forEach(([id])=>put('items',id,'Name',v))}
+ else if(d.tname){if(v){timers.find(x=>x.id==d.tname).name=v;saveTimers()}}
+ else if(d.sname){if(v&&!BK.some(b=>b!=d.sname&&B[b].name.toLowerCase()==v.toLowerCase()))put('sections',d.sname,'Name',v)}
  else if(d.field)put('log',cur,d.field,v)};
 function commit(el){const d=el.dataset,v=el.value.trim();if(!v)return false;
  if(d.add){el.value='';addTask(v,JSON.parse(d.add));return true}
  if(d.parent){el.value='';const p=store.tasks[d.parent];addTask(v,{parent:d.parent,block:p.Block,list:p.List,day:p.Day});return true}
+ if(d.newtimer){el.value='';const id=newId('t');timers=[...timers,{id,name:v,min:30}];saveTimers();editTimer=id;return true}
+ if(d.newitem){el.value='';const id=newId('p');for(const[k,x]of Object.entries({Name:v,Days:'Every day',Started:eff,Order:lastOrder(d.newitem),Sec:d.newitem,Habit:newId('h.')}))put('items',id,k,x);return true}
+ if(d.newsec){el.value='';if(BK.some(b=>B[b].name.toLowerCase()==v.toLowerCase())){toast('That name is already in use');return true}
+  const id=newId('s'),at=BK.filter(b=>exists(eff,b)).map(b=>B[b].until),until=TIMES.find(t=>t>8&&!at.includes(t));for(const[k,x]of Object.entries({Name:v,Until:until,Weekend:'Optional',Started:eff,Add:'Add to-do'}))put('sections',id,k,x);editSec=id;return true}
  if(d.newlist){el.value='';if(!SOON.includes(v)&&!lists().includes(v))extra.push(v);folds['planl-'+v]=true;return true}
  if(d.newhabit){el.value='';const twin=habits().find(h=>h.Name.toLowerCase()==v.toLowerCase());if(twin){put('habits',twin.id,'Retired','');return true} // same name: bring it back with its history
   const base=v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'habit';let id=base,n=2;while(store.habits[id])id=base+'-'+n++;
   put('habits',id,'Name',v);put('habits',id,'Started',today);put('habits',id,'Order',Math.max(0,...habits().filter(h=>h.id!=id).map(h=>+h.Order||0))+1);return true}}
 $('#app').addEventListener('change',e=>{
  if(e.target.id=='pick'){const v=e.target.value;if(v&&v<=today)cur=v;e.target.blur();render();return}
+ if(e.target.id=='effdate'){const v=e.target.value;if(v>=today){eff=v;editItem=editSec='';e.target.blur();render()}return}
+ if(e.target.dataset.iset){const k=e.target.dataset.iset,v=e.target.value;e.target.blur();if(k=='Timer')put('items',editItem,k,v);else editItem=amend(editItem,k=='Sec'?{Sec:v,Order:String(lastOrder(v))}:{[k]:v});render();return}
+ if(e.target.dataset.sset){const v=e.target.value;e.target.blur();put('sections',editSec,e.target.dataset.sset,v);render();return}
+ if(e.target.id=='today-or-later'){const v=e.target.value,id=e.target.closest('[data-task]').dataset.task;if(v>=today){e.target.blur();toast('Moved to '+wday(v)+' '+short(v),moveTo(id,{Day:v,Block:store.tasks[id].Block||work(today)[0]}));editing=id;render()}return}
  if(e.target.id=='tolist'){const l=e.target.value,id=e.target.closest('[data-task]').dataset.task;if(l){e.target.blur();toast('Moved to '+l,moveTo(id,{Day:'',List:l}));render()}return}
  if(commit(e.target))setTimeout(redraw,300)}); // the pause lets the tap that ended typing land first
+$('#app').addEventListener('paste',e=>{ // a pasted list becomes one to-do per line
+ const el=e.target;if(!el.dataset?.add&&!el.dataset?.parent)return;
+ const lines=(e.clipboardData?.getData('text/plain')||'').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-*•◦▪–☐☑✓]|\[[ xX]?\]|\d+[.)])\s+/,'').trim()).filter(Boolean);
+ if(lines.length<2)return;e.preventDefault();const p=el.dataset.parent&&store.tasks[el.dataset.parent],at=p?{parent:el.dataset.parent,block:p.Block,list:p.List,day:p.Day}:JSON.parse(el.dataset.add);
+ const ids=lines.slice(0,200).map(x=>addTask(x,at));toast(count(ids.length,'to-do')+' added',()=>ids.forEach(i=>put('tasks',i,'Deleted','1')));el.blur();render()});
 $('#app').onkeydown=e=>{
  const t=e.target;
  if(e.key=='Enter'&&t.matches('input[type=text]')){
   if(t.id=='edit'){editing=null;t.blur();render()}
-  else if(t.dataset.add||t.dataset.newhabit||t.dataset.parent){const id=t.id,more=commit(t);if(!more)subFor=null;t.blur();render();if(more)(id?document.getElementById(id):$('[data-parent]'))?.focus()}
+  else if(t.dataset.add||t.dataset.newhabit||t.dataset.parent||t.dataset.newitem||t.dataset.newsec){const id=t.id,more=commit(t);if(!more)subFor=null;t.blur();render();if(more)(id?document.getElementById(id):$('[data-parent]'))?.focus()}
   else if(t.dataset.newlist){const l=t.value.trim();if(commit(t)){t.blur();render();document.getElementById('add-list'+lists().indexOf(l))?.focus()}}
   else t.blur()}
  if(e.key=='Escape'&&(editing||subFor)){editing=subFor=null;t.blur();render()}
@@ -409,7 +562,7 @@ $('#app').onkeydown=e=>{
 
 // ---- Drag to reorder, or to move a to-do between sections and lists. Subtasks stay under their task.
 function place(li){
- const id=li.dataset.task,ord=el=>el?.matches('[data-task]')?+store.tasks[el.dataset.task].Order:null,a=ord(li.previousElementSibling),b=ord(li.nextElementSibling),at=li.parentElement.dataset.drop,t=store.tasks[id];
+ const id=li.dataset.task,ord=el=>el?.matches('[data-task]')&&!store.tasks[el.dataset.task].Done==!store.tasks[id].Done?+store.tasks[el.dataset.task].Order:null,a=ord(li.previousElementSibling),b=ord(li.nextElementSibling),at=li.parentElement.dataset.drop,t=store.tasks[id];
  if(a!=null||b!=null)put('tasks',id,'Order',a==null?b-1:b==null?a+1:(a+b)/2);
  if(at){const to=JSON.parse(at),was=t.Block;if(to.block)put('tasks',id,'Block',to.block);if(to.list){put('tasks',id,'List',to.list);put('tasks',id,'Day','')}else if(to.day)put('tasks',id,'Day',to.day);if(t.Done&&was!=t.Block)noteDone(t.Done,[t.Text])}}
 $('#app').onpointerdown=e=>{const g=e.target.closest('.grip');if(!g||e.button)return;drag=g.closest('li');drag.classList.add('drag');e.preventDefault()};
@@ -420,6 +573,100 @@ addEventListener('pointermove',e=>{
  else if(!li&&!sub){const add=el?.closest('.add'),ul=add?.previousElementSibling?.matches('ul[data-drop]')?add.previousElementSibling:null;if(ul&&!ul.contains(drag))ul.append(drag)}});
 const drop=()=>{if(!drag)return;const li=drag;drag=null;li.classList.remove('drag');place(li);render()};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+
+// ---- Meditation timer
+// The whole sitting (silence, bells, gong) is one audio track. A phone keeps playing a track when its screen
+// locks, whereas it would stop a timer that tried to ring each bell when its time came.
+const RATE=11025,TAIL=14; // TAIL: seconds the closing gong is left to fade
+let sit=null; // {item, name, date, min, bell, state: ready | on | done}
+const player=new Audio();player.preload='auto';
+function strike(out,at,gong){ // adds one bell or gong, built from a few decaying tones
+ const tones=gong?[[131,.22,6],[196,.3,5.5],[197.1,.24,5.2],[293,.28,4.6],[294.3,.2,4.4],[392,.2,3.6],[523,.13,2.6],[690,.07,1.6],[880,.04,1]]:[[396,.42,3.4],[397.3,.3,3.2],[1078,.13,1.6],[2060,.045,.7]];
+ const from=Math.round(at*RATE),n=Math.min(out.length-from,Math.round((gong?TAIL:9)*RATE)),rise=gong?.09:.012,end=gong?TAIL:9;
+ for(let i=0;i<n;i++){const t=i/RATE;let v=0;for(const[f,a,d]of tones)v+=a*Math.exp(-t/d)*Math.sin(6.28318530718*f*t);
+  out[from+i]+=v*Math.min(1,t/rise)*Math.min(1,(end-t)/1.5)*(gong?.42:.4)}}
+function track(strikes,seconds){
+ const parts=new Int16Array(Math.ceil(seconds*RATE)); // zeros are silence
+ for(const[at,gong]of strikes){const len=Math.min(parts.length-Math.round(at*RATE),TAIL*RATE),buf=new Float32Array(len);strike(buf,0,gong);const from=Math.round(at*RATE);for(let i=0;i<len;i++)parts[from+i]=Math.max(-32767,Math.min(32767,parts[from+i]+buf[i]*32767))}
+ const h=new DataView(new ArrayBuffer(44)),txt=(o,x)=>[...x].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+ txt(0,'RIFF');h.setUint32(4,36+parts.byteLength,true);txt(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,RATE,true);h.setUint32(28,RATE*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);txt(36,'data');h.setUint32(40,parts.byteLength,true);
+ return new Blob([h,parts],{type:'audio/wav'})}
+function strikesFor(min,bell){const a=[[0,false]];if(bell)for(let m=bell;m<min;m+=bell)a.push([m*60,false]);a.push([min*60,true]);return a} // a bell opens, a gong closes
+function playTrack(blob){if(player.src)URL.revokeObjectURL(player.src);player.src=URL.createObjectURL(blob);return player.play()}
+try{navigator.audioSession.type='playback'}catch(e){} // iPhone: treat it as media, not as a notification sound
+let awake=null,trip=null;
+async function stayAwake(on){on=on||!!trip&&!trip.over;try{if(on&&!awake&&!document.hidden){awake=await navigator.wakeLock.request('screen');awake.addEventListener('release',()=>awake=null)}else if(!on&&awake){const a=awake;awake=null;await a.release()}}catch(e){}} // not every phone allows it; the track plays on regardless
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function openSit(id){
+ const item=live(today).flatMap(b=>items(today,b)).find(i=>i.id==id),mine=load('lt_sit',{})[id]||{};
+ sit={item:id,name:item.name.replace(/ \(.*\)/,''),date:today,min:mine.min||item.timer.min,bell:mine.bell??item.timer.bell,state:'ready'};drawSit();$('#sit').showModal()}
+function ring(){
+ const total=sit.min*60,t=sit.state=='ready'?0:Math.min(player.currentTime,total),c=2*Math.PI*92,marks=strikesFor(sit.min,sit.bell).slice(1,-1).map(([at])=>{const a=at/total*2*Math.PI-Math.PI/2;return `<circle cx="${(100+92*Math.cos(a)).toFixed(1)}" cy="${(100+92*Math.sin(a)).toFixed(1)}" r="3.5" fill="#dce8ec"/>`}).join('');
+ return `<circle cx="100" cy="100" r="92" fill="none" stroke="#22343c" stroke-width="5"/><circle cx="100" cy="100" r="92" fill="none" stroke="#5fb08b" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-t/total)).toFixed(1)}" transform="rotate(-90 100 100)" ${t?'':'visibility="hidden"'}/>${marks}<text x="100" y="113" text-anchor="middle" font-size="38" fill="currentColor" style="font-variant-numeric:tabular-nums">${sit.state=='done'?'✓':mmss(Math.ceil(total-t))}</text>`}
+function drawSit(note=''){
+ const opt=(k,list)=>`<div class="pills" style="margin:0">${list.map(([v,t])=>`<button data-opt="${k}" data-v="${v}" class="${sit[k]==v?'on':''}" aria-pressed="${sit[k]==v}">${t}</button>`).join('')}</div>`,svg=`<svg viewBox="0 0 200 200" role="timer" aria-label="Time left">${ring()}</svg>`;
+ $('#sit').innerHTML=sit.state=='ready'?`<h2>${esc(sit.name)}</h2>${svg}<div class="set"><span>Minutes</span>${opt('min',[5,10,15,20].map(m=>[m,m]))}<span>Bells</span>${opt('bell',[[0,'None'],[5,'Every 5']])}</div><button class="big" data-do="begin">Begin</button><div class="pills" style="margin:0"><button data-do="hear">Hear the sounds</button><button data-do="close">Close</button></div><p>${note||'A bell opens the session and a gong ends it. Turn your volume up first.'}</p>`
+ :sit.state=='on'?`<h2>${esc(sit.name)}</h2>${svg}<div class="pills" style="margin:0"><button class="big" data-do="pause">${player.paused?'Resume':'Pause'}</button></div><button data-do="stop">End early</button>`
+ :`<h2>Session complete</h2>${svg}<p>${sit.min} minutes. ${esc(sit.name)} is ticked for today.</p><button class="big" data-do="close">Done</button>`}
+function closeSit(){player.pause();stayAwake(false);sit=null;if('mediaSession'in navigator)navigator.mediaSession.metadata=null;$('#sit').close();render();tickTrip()}
+function tickSit(){ // runs whenever the track moves, and once more when it ends, so a locked phone catches up
+ if(sit?.state!='on')return;
+ if(player.currentTime>=sit.min*60-.05||player.ended){sit.state='done';put('routine',sit.date,sit.item,'1');stayAwake(false);drawSit();redraw()}
+ else $('#sit svg').innerHTML=ring()}
+player.addEventListener('timeupdate',tickSit);player.addEventListener('ended',tickSit);
+for(const e of ['play','pause'])player.addEventListener(e,()=>{if(sit?.state=='on'&&!player.ended){drawSit();stayAwake(!player.paused)}}); // also covers the lock screen's own buttons
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sit?.state=='on'){tickSit();if(sit?.state=='on'&&!player.paused)stayAwake(true)}});
+$('#sit').addEventListener('cancel',e=>{e.preventDefault();if(sit?.state!='on')closeSit()});
+$('#sit').onclick=e=>{
+ const d=e.target.closest('button')?.dataset;if(!d||!sit)return;
+ if(d.opt){sit[d.opt]=+d.v;if(sit.bell>=sit.min)sit.bell=0;const all=load('lt_sit',{});all[sit.item]={min:sit.min,bell:sit.bell};try{localStorage.lt_sit=JSON.stringify(all)}catch(x){}drawSit()}
+ else if(d.do=='hear')playTrack(track([[0,false],[5,true]],5+TAIL)).catch(()=>drawSit('Your browser blocked the sound. Try once more.'));
+ else if(d.do=='begin'){
+  const min=sit.min,go=playTrack(track(strikesFor(min,sit.bell),min*60+TAIL));sit.state='on';sit.date=logDay();drawSit();stayAwake(true);
+  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:sit.name,artist:min+' minutes'});for(const a of ['seekbackward','seekforward','seekto','previoustrack','nexttrack'])try{navigator.mediaSession.setActionHandler(a,null)}catch(x){}}
+  go.catch(()=>{if(sit){sit.state='ready';stayAwake(false);drawSit('Your browser blocked the sound. Press Begin once more.')}})}
+ else if(d.do=='pause')player.paused?player.play():player.pause();
+ else if(d.do=='stop'||d.do=='close')closeSit()};
+
+// ---- Transition timer. It runs off the clock, so it stays right if the phone locks or the app is reopened.
+// trip: {name, min, end (ms), rung: [marks already chimed], over}
+const chime=new Audio();chime.preload='auto';let chimeStop=0;
+const CLIP={soft:[0,8],five:[10,20],up:[22,40]}; // where each sound sits in one short track
+function ringChime(k){
+ if(!chime.src)chime.src=URL.createObjectURL(track([[0,false],[10,false],[11.2,false],...[22,23.1,24.2,29,30.1,31.2].map(t=>[t,false])],42));
+ chimeStop=CLIP[k][1];chime.currentTime=CLIP[k][0];return chime.play()}
+chime.addEventListener('timeupdate',()=>{if(chime.currentTime>=chimeStop)chime.pause()});
+const marksFor=t=>[...(t.min>=20?[['half',t.min*30]]:[]),...(t.min>=10?[['five',300]]:[]),['up',0]]; // seconds left when each one rings
+let ticking=0;
+const saveTrip=()=>{if(!trip!=!ticking){clearInterval(ticking);ticking=trip?setInterval(tickTrip,500):0}try{trip?localStorage.lt_trip=JSON.stringify(trip):localStorage.removeItem('lt_trip')}catch(e){}};
+function startTrip(t){
+ const was=trip;trip={name:t.name,min:t.min,end:Date.now()+t.min*6e4,rung:[],over:false};saveTrip();stayAwake(true);
+ ringChime('soft').catch(()=>{});openTrip();if(was&&!was.over)toast('Replaced '+was.name,()=>{trip=was;saveTrip();tickTrip()})}
+function openTrip(){drawTrip();if(!$('#trip').open)$('#trip').showModal();tickTrip()}
+function endTrip(){trip=null;saveTrip();chime.pause();stayAwake(sit?.state=='on'&&!player.paused);if($('#trip').open)$('#trip').close();tickTrip();if(!typing())render()}
+const leftNow=()=>(trip.end-Date.now())/1000,clockOf=s=>s>=0?mmss(Math.ceil(s)):'+'+mmss(-s);
+function tripRing(){const total=trip.min*60,s=leftNow(),c=2*Math.PI*92,p=Math.max(0,Math.min(1,s/total)),txt=clockOf(s);
+ return `<circle cx="100" cy="100" r="92" fill="none" stroke="${s<0?'#a3622f':'#22343c'}" stroke-width="5"/><circle cx="100" cy="100" r="92" fill="none" stroke="${s<=300?'#e0a84a':'#5fb08b'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 100 100)" ${p?'':'visibility="hidden"'}/><text x="100" y="${txt.length>5?112:115}" text-anchor="middle" font-size="${txt.length>5?36:46}" fill="currentColor" style="font-variant-numeric:tabular-nums">${txt}</text>`}
+function drawTrip(){
+ const over=leftNow()<=0;$('#trip').className=over?'over':'';
+ $('#trip').innerHTML=`<h2>${esc(trip.name)}</h2><svg viewBox="0 0 200 200" role="timer" aria-label="Time left">${tripRing()}</svg><p>${over?"Time's up. Get moving.":'Until '+at(trip.end)}</p><button class="big" data-do="done">${over?"I'm moving":'Done'}</button><div class="pills" style="margin:0"><button data-do="more">+5 min</button><button data-do="hide">Keep running, hide</button></div>`}
+function tickTrip(){
+ const bar=$('#run');if(!trip){bar.hidden=true;return}
+ const s=leftNow();if(s<-3*3600){endTrip();return} // left running and forgotten
+ const quiet=sit?.state=='on',due=marksFor(trip).filter(([k,at])=>s<=at&&!trip.rung.includes(k)); // never ring over a meditation
+ if(due.length&&(!quiet||due.at(-1)[0]!='up')){due.forEach(([k])=>trip.rung.push(k));const k=due.at(-1)[0];if(!quiet)ringChime(k=='half'?'soft':k).catch(()=>{})}
+ if((s<=0)!=trip.over){trip.over=s<=0;stayAwake(!!quiet&&!player.paused);if($('#trip').open)drawTrip()}
+ if(due.length||trip.over)saveTrip();
+ bar.hidden=false;bar.className=trip.over?'over':'';bar.firstElementChild.textContent=trip.name;bar.lastElementChild.textContent=clockOf(s);
+ if($('#trip').open)$('#trip svg').innerHTML=tripRing()}
+$('#run').onclick=()=>openTrip();
+$('#trip').addEventListener('cancel',e=>{e.preventDefault();$('#trip').close()});
+$('#trip').onclick=e=>{const d=e.target.closest('button')?.dataset.do;if(!d||!trip)return;
+ if(d=='done')endTrip();else if(d=='hide')$('#trip').close();
+ else{trip.end=Math.max(trip.end,Date.now())+3e5;const s=leftNow();trip.rung=marksFor(trip).filter(([,at])=>at>=s).map(m=>m[0]);trip.over=false;saveTrip();stayAwake(true);chime.pause();drawTrip();tickTrip()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&trip){tickTrip();if(trip&&!trip.over)stayAwake(true)}});
+addEventListener('pointerdown',()=>{if(trip&&!chime.src){ringChime('soft').catch(()=>{});chime.currentTime=8.5;chimeStop=9}}); // after a reload, iPhones allow sound only once you touch the screen
+trip=load('lt_trip',null);if(trip){saveTrip();tickTrip();if(trip&&!trip.over)stayAwake(true)}
 
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.();
